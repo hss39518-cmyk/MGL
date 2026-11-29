@@ -712,6 +712,11 @@ html.light .seg{background:rgba(15,23,42,.05)}
 @keyframes vInL{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
 .side nav.tabs a{transition:background .2s,color .2s,box-shadow .2s}
 @media (prefers-reduced-motion:reduce){.view.v-in-r,.view.v-in-l{animation:none}}
+.dfc{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-top:12px;padding:10px 12px;border-radius:14px;background:var(--soft)}
+.dfc-k{font-size:12.5px;color:var(--mut);font-weight:600}
+.dfc b{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--ink)}
+.dfc .pill{font-size:12px}
+.dfc-s{flex:1 1 100%;font-size:12.5px;color:var(--ink2)}
 footer{text-align:center;color:var(--mut);font-size:11.5px;padding:8px 0 30px}
 @media (max-width:700px){
   .appbar .sub{display:none}
@@ -722,6 +727,43 @@ footer{text-align:center;color:var(--mut);font-size:11.5px;padding:8px 0 30px}
   .bars .vl{text-align:left}
   .card{padding:14px}
 }
+
+/* ---------- search (Ctrl+K) ---------- */
+.srch-btn{display:flex;align-items:center;gap:9px;height:38px;min-width:250px;padding:0 8px 0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--mut);font:500 13px Inter,system-ui,sans-serif;cursor:pointer;text-align:left}
+.srch-btn:hover{background:rgba(255,255,255,.12);color:var(--ink)}
+.srch-btn span{flex:1}
+.srch-btn kbd,.srch-k{font:600 10.5px Inter,system-ui,sans-serif;padding:3px 7px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--mut)}
+html.light .srch-btn{background:rgba(255,255,255,.8);color:#5b6474;border-color:rgba(15,23,42,.12)}
+html.light .srch-btn:hover{background:#fff;color:#0f172a}
+html.light .srch-btn kbd,html.light .srch-k{background:#f1f5f9;border-color:rgba(15,23,42,.1);color:#64748b}
+.srch-ic{margin-left:auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.08);color:inherit;cursor:pointer;flex:none}
+html.light .srch-ic{background:rgba(255,255,255,.8);color:#0f172a;border-color:rgba(15,23,42,.12)}
+.appbar .wrap{display:flex;align-items:center}
+#srchM{position:fixed;inset:0;z-index:80;display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;background:rgba(5,8,15,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#srchM.on{display:flex}
+.srch-box{width:100%;max-width:600px;border-radius:22px;overflow:hidden;background:rgba(28,25,23,.92);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(30px) saturate(150%);backdrop-filter:blur(30px) saturate(150%);animation:srchIn .16s ease-out}
+@keyframes srchIn{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+html.light .srch-box{background:rgba(255,255,255,.95);border-color:rgba(255,255,255,.9);box-shadow:0 30px 80px rgba(15,23,42,.3)}
+.srch-in{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line2);color:var(--mut)}
+.srch-in input{flex:1;border:0!important;background:none!important;box-shadow:none!important;height:30px;padding:0;font-size:16px;color:var(--ink)}
+.srch-res{max-height:min(60vh,460px);overflow-y:auto;padding:8px}
+.srch-g{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;font-weight:600;color:var(--mut);padding:10px 10px 4px}
+.srch-it{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border-radius:12px;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.srch-it.on{background:rgba(255,255,255,.1)}
+html.light .srch-it.on{background:rgba(15,23,42,.06)}
+.srch-it .si{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;font-size:15px;background:rgba(255,255,255,.08)}
+html.light .srch-it .si{background:#f1f5f9}
+.srch-it .si.ok{background:rgba(16,185,129,.18);color:#10b981}.srch-it .si.mid{background:rgba(245,158,11,.18);color:#f59e0b}.srch-it .si.bad{background:rgba(242,103,79,.18);color:#f2674f}
+.srch-it .si b{font-size:11px}
+.srch-it .st{flex:1;min-width:0}
+.srch-it .st b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srch-it .st small{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srch-it .go{font-size:12px;color:var(--mut);opacity:0}
+.srch-it.on .go{opacity:1}
+.srch-none{padding:22px 12px;text-align:center;color:var(--mut);font-size:13px}
+.srch-ft{display:flex;gap:14px;padding:9px 16px;border-top:1px solid var(--line2);font-size:11.5px;color:var(--mut)}
+@media (max-width:900px){.srch-btn{display:none}#srchM{padding-top:10px}}
+@media (min-width:901px){.srch-ic{display:none}}
 </style>
 </head>
 <body>
@@ -729,6 +771,7 @@ footer{text-align:center;color:var(--mut);font-size:11.5px;padding:8px 0 30px}
   <button class="menubtn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
   <img class="logo" src="icon-192.png" alt="MGL PPC">
   <div><h1 id="plantTitle">MGL PPC</h1><div class="sub" id="plantSub">Production Planning &amp; Control · Production value · Target vs achievement</div></div>
+  <button type="button" class="srch-ic" id="srchOpen2" aria-label="Search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
 </div></div>
 <div class="sidebk" id="sideBk"></div>
 <aside class="side" id="side" aria-label="Menu">
@@ -802,7 +845,7 @@ footer{text-align:center;color:var(--mut);font-size:11.5px;padding:8px 0 30px}
   <section class="view" id="v-dash">
     <div class="dgreet">
       <div><small id="dbDate"></small><h2 id="dbHello">Hello 👋</h2></div>
-      <div class="dg-r"><button type="button" class="btn ghost sharebtn" id="dbShare"><svg class="i" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span></button><select id="dbMonth" aria-label="Month"></select></div>
+      <div class="dg-r"><button type="button" class="srch-btn" id="srchOpen" aria-label="Search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search lines, days, pages…</span><kbd>Ctrl K</kbd></button><button type="button" class="btn ghost sharebtn" id="dbShare"><svg class="i" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span></button><select id="dbMonth" aria-label="Month"></select></div>
     </div>
     <div class="newdata" id="newData" hidden></div>
     <div id="dbEmpty" class="card empty" style="display:none">No data yet. Upload the <b>Hard Section Production Value</b> workbook on the Upload tab.</div>
@@ -814,6 +857,7 @@ footer{text-align:center;color:var(--mut);font-size:11.5px;padding:8px 0 30px}
         <div class="dk" id="dbAchSub"></div>
         <div class="dbar"><div class="fill" id="dbFill"></div><div class="mark" id="dbMark"><span id="dbMarkLbl"></span></div></div>
         <div class="dbarlbl"><span>₹0</span><span id="dbTgtLbl"></span></div>
+        <div class="dfc" id="dbFc" hidden></div>
         <div class="dtiles">
           <div class="dtile"><small>Plan to date</small><b id="dbPlan">–</b><small id="dbPlanS"></small></div>
           <div class="dtile"><small>Asking rate / day</small><b id="dbAsk">–</b><small id="dbAskS"></small></div>
@@ -1110,6 +1154,7 @@ footer{text-align:center;color:var(--mut);font-size:11.5px;padding:8px 0 30px}
     <button type="button" class="btn ghost" id="shareCopy">Copy picture</button>
     <button type="button" class="btn" id="shareSend">Share…</button>
   </div></div></div>
+<div id="srchM" role="dialog" aria-modal="true" aria-label="Search"><div class="srch-box"><div class="srch-in"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="srchQ" placeholder="Search lines, days, months, pages…" autocomplete="off" spellcheck="false"><span class="srch-k">Esc</span></div><div class="srch-res" id="srchRes"></div><div class="srch-ft"><span>↑ ↓ to move</span><span>Enter to open</span><span>Esc to close</span></div></div></div>
 <div class="modal" id="confirmM"><div class="box">
   <h3 id="cTitle">Delete entry?</h3><p class="note" id="cMsg"></p>
   <div class="row" style="justify-content:flex-end"><button class="btn ghost" id="cNo">Cancel</button><button class="btn" style="background:var(--bad)" id="cYes">Delete</button></div>
@@ -2049,6 +2094,8 @@ function renderDash(){
   $("dbFill").style.width=(Math.min(1,fullPct)*100).toFixed(1)+"%";
   $("dbMark").style.left=`calc(${(Math.min(1,planPct)*100).toFixed(1)}% - 1px)`; $("dbMarkLbl").textContent="Plan to date "+crS(st.TT);
   $("dbTgtLbl").textContent="Target "+crS(st.T);
+  { const fc=forecastOf(days), el=$("dbFc"); if(!fc){ el.hidden=true; } else { el.hidden=false; const b=fc.pct>=100?"g":fc.pct>=60?"w":"r";
+    el.innerHTML=`<span class="dfc-k">Month-end forecast</span><b>${crS(fc.proj)}</b><span class="pill ${b}">${pctTxt(fc.pct)} of target</span><span class="dfc-s">${fc.gap>=0?"ahead by "+crS(fc.gap):"short by "+crS(-fc.gap)}${fc.proj7!=null?` · at last ${fc.n7} days' pace ${crS(fc.proj7)} (${pctTxt(fc.pct7)})`:""}</span>`; } }
   $("dbPlan").textContent=crS(st.TT); $("dbPlanS").textContent=`Short by ${crS(Math.max(0,st.TT-st.A))}`;
   $("dbAsk").textContent=st.ask==null?"Done":crS(st.ask); $("dbAskS").textContent=st.ask==null?"Month complete":`${st.remDays.toFixed(1)} working days left`;
   $("dbBest").textContent=st.best?crS(st.best.a):"–"; $("dbBestS").textContent=st.best?yLbl(st.best):"";
@@ -2162,9 +2209,12 @@ async function buildDashCard(){
     c.textAlign="right"; c.fillStyle=bandCol(r.p); c.font="700 25px Inter, system-ui, sans-serif"; c.fillText(pctTxt(r.p),W-200,y+rh/2+9);
     c.fillStyle="rgba(226,232,240,.7)"; c.font="400 22px Inter, system-ui, sans-serif"; c.fillText(fl(r.a)+" L",W-64,y+rh/2+8); c.textAlign="left"; });
   const ld=combineDays(secs).filter(d=>d.a!=null).pop();
-  if(ld){ const y=1040; rr(c,64,y,W-128,96,22); c.fillStyle="rgba(59,130,246,.18)"; c.fill(); c.strokeStyle="rgba(147,197,253,.35)"; c.lineWidth=2; c.stroke();
+  if(ld){ const y=1014; rr(c,64,y,W-128,96,22); c.fillStyle="rgba(59,130,246,.18)"; c.fill(); c.strokeStyle="rgba(147,197,253,.35)"; c.lineWidth=2; c.stroke();
     c.fillStyle="rgba(191,219,254,.9)"; c.font="600 21px Inter, system-ui, sans-serif"; c.fillText("LATEST DAY · "+yLbl(ld),92,y+38);
     c.fillStyle="#fff"; c.font="500 29px Inter, system-ui, sans-serif"; c.fillText(`${fl(ld.a)} L passed of ${fl(ld.t)} L target  ·  ${pctTxt(ld.t?ld.a*100/ld.t:null)}`,92,y+76); }
+  { const fc=forecastOf(combineDays(secs)); if(fc){ const y=1124; rr(c,64,y,W-128,78,22); c.fillStyle="rgba(251,146,60,.14)"; c.fill(); c.strokeStyle="rgba(253,186,116,.4)"; c.lineWidth=2; c.stroke();
+    c.fillStyle="rgba(254,215,170,.95)"; c.font="600 21px Inter, system-ui, sans-serif"; c.fillText("MONTH-END FORECAST",92,y+32);
+    c.fillStyle="#fff"; c.font="500 26px Inter, system-ui, sans-serif"; c.fillText(`${lakhCr(fc.proj)}  ·  ${pctTxt(fc.pct)} of target  ·  ${fc.gap>=0?"ahead by":"short by"} ${lakhCr(Math.abs(fc.gap))}`,92,y+64); } }
   cardFooter(c,W,H);
   return {cv, name:`MGL-PPC-${m}-summary.png`, title:`MGL PPC · ${monthName(m)}`};
 }
@@ -2250,7 +2300,7 @@ function a4Footer(c){ const {W,H,M}=A4; c.strokeStyle="#e2e8f0"; c.lineWidth=2; 
 async function buildDashA4(){
   const m=DB.month||dMonths()[0]; const secs=dSections(m); if(!secs.length) return null; const all=combineDays(secs), st=statsOf(all);
   const {cv,c}=await a4Base("Hard Section · "+monthName(m), "Daily target vs achievement"+(st.lastDate?"  ·  data up to "+fmtD(st.lastDate):""));
-  a4Kpis(c,310,[{k:"Achieved",v:lakhCr(st.A),s:fl(st.A)+" L"},{k:"Plan to date",v:lakhCr(st.TT),s:"Month target "+lakhCr(st.T)},{k:"Achd %",v:pctTxt(st.pct),col:a4Col(st.pct),s:"Failure "+fl(st.fail)+" L"},{k:"Asking / day",v:st.ask==null?"–":fl(st.ask)+" L",s:st.ask==null?"Month complete":"Balance "+fl(Math.max(0,st.T-st.A))+" L"}]);
+  a4Kpis(c,310,[{k:"Achieved",v:lakhCr(st.A),s:fl(st.A)+" L"},{k:"Plan to date",v:lakhCr(st.TT),s:"Month target "+lakhCr(st.T)},{k:"Achd %",v:pctTxt(st.pct),col:a4Col(st.pct),s:"Failure "+fl(st.fail)+" L"},{k:"Asking / day",v:st.ask==null?"–":fl(st.ask)+" L",s:st.ask==null?"Month complete":"Balance "+fl(Math.max(0,st.T-st.A))+" L"}].concat((()=>{ const fc=forecastOf(all); return fc?[{k:"Month-end forecast",v:lakhCr(fc.proj),col:a4Col(fc.pct),s:pctTxt(fc.pct)+" of target"}]:[]; })()));
   a4H(c,500,"Section-wise");
   const cols=[{h:"Section",w:230},{h:"Month target",w:130,al:"r"},{h:"Target to date",w:140,al:"r"},{h:"Achieved",w:120,al:"r"},{h:"Failure",w:115,al:"r"},{h:"Achd %",w:115,al:"r"},{h:"Need / day",w:115,al:"r"},{h:"Best day",w:135,al:"r"}];
   const rows=secs.map(s=>{ const x=statsOf(s.days); return [s.name,fl(x.T),fl(x.TT),{t:fl(x.A),b:1},{t:fl(x.fail),col:x.fail<0?"#b91c1c":"#047857"},{t:pctTxt(x.pct),col:a4Col(x.pct),bg:a4Bg(x.pct),b:1},x.ask==null?"–":fl(x.ask),x.best?fl(x.best.a):"–"]; });
@@ -2267,9 +2317,10 @@ async function buildLineA4(){
   // 5 boxes
   const fc=x.fail<0?"#b91c1c":"#047857";
   const tiles=[{k:"Achieved till date",v:fl(x.A)+" L",s:lakhCr(x.A)},{k:"Target to date",v:fl(x.TT)+" L",s:"Month target "+fl(x.T)+" L"},{k:"Achd %",v:pctTxt(x.pct),col:a4Col(x.pct),s:x.pct==null?"":x.pct>=100?"On target":"Below plan"},{k:"Asking rate / day",v:x.ask==null?"–":fl(x.ask)+" L",s:x.ask==null?"Month complete":"Balance "+fl(Math.max(0,x.T-x.A))+" L"},{k:"Failure",v:fl(x.fail)+" L",col:fc,s:x.fail<0?"short of plan to date":"ahead of plan"}];
-  { const gap=14, w=(W-2*M-gap*4)/5, y=296; tiles.forEach((t,i)=>{ const x0=M+i*(w+gap); rr(c,x0,y,w,108,14); c.fillStyle="#f8fafc"; c.fill(); c.strokeStyle="#e2e8f0"; c.lineWidth=2; c.stroke();
-      c.fillStyle="#64748b"; c.font="600 13px Inter, system-ui, sans-serif"; c.fillText(t.k.toUpperCase(),x0+16,y+28);
-      c.fillStyle=t.col||"#0f172a"; c.font='400 30px "DM Serif Display", Georgia, serif'; c.fillText(t.v,x0+16,y+68);
+  { const f=forecastOf(s.days); if(f) tiles.push({k:"Month-end forecast",v:fl(f.proj)+" L",col:a4Col(f.pct),s:pctTxt(f.pct)+" of target"}); }
+  { const gap=12, nT=tiles.length, w=(W-2*M-gap*(nT-1))/nT, y=296; tiles.forEach((t,i)=>{ const x0=M+i*(w+gap); rr(c,x0,y,w,108,14); c.fillStyle="#f8fafc"; c.fill(); c.strokeStyle="#e2e8f0"; c.lineWidth=2; c.stroke();
+      c.fillStyle="#64748b"; c.font=`600 ${nT>5?11.5:13}px Inter, system-ui, sans-serif`; c.fillText(t.k.toUpperCase(),x0+16,y+28);
+      c.fillStyle=t.col||"#0f172a"; c.font=`400 ${nT>5?27:30}px "DM Serif Display", Georgia, serif`; c.fillText(t.v,x0+16,y+68);
       c.fillStyle="#64748b"; c.font="400 13px Inter, system-ui, sans-serif"; c.fillText(t.s,x0+16,y+92); }); }
   // two charts side by side
   const half=(W-2*M-24)/2;
@@ -2387,7 +2438,8 @@ function renderLine(){
   const ps=dSections(pm).find(q=>q.key===LP.key); const cut=x.lastDate?+x.lastDate.slice(8):31;
   const tillPrev=ps?ps.days.filter(d=>d.a!=null&&+d.date.slice(8)<=cut).reduce((a,d)=>a+d.a,0):null;
   const met=ds.filter(d=>d.a>=d.t).length;
-  $("lineHl").innerHTML=(best?`<div><span>Best day<small>${esc(yLbl(best))}</small></span><span style="text-align:right"><b>${fl(best.a)} L</b><small>${pctTxt(best.t?best.a*100/best.t:null)} of ${fl(best.t)} L</small></span></div>`:"")
+  const lfc=forecastOf(s.days);
+  $("lineHl").innerHTML=(lfc?`<div><span>Month-end forecast<small>at this month's pace${lfc.proj7!=null?` · last ${lfc.n7} days: ${fl(lfc.proj7)} L`:""}</small></span><span style="text-align:right"><b style="color:${lfc.pct>=100?"var(--ok)":lfc.pct<60?"var(--bad)":"var(--warn)"}">${fl(lfc.proj)} L</b><small>${pctTxt(lfc.pct)} of ${fl(lfc.T)} L</small></span></div>`:"")+(best?`<div><span>Best day<small>${esc(yLbl(best))}</small></span><span style="text-align:right"><b>${fl(best.a)} L</b><small>${pctTxt(best.t?best.a*100/best.t:null)} of ${fl(best.t)} L</small></span></div>`:"")
     +(worst?`<div><span>Weakest day<small>${esc(yLbl(worst))}</small></span><span style="text-align:right"><b>${fl(worst.a)} L</b><small>${pctTxt(worst.a*100/worst.t)} of ${fl(worst.t)} L</small></span></div>`:"")
     +`<div><span>Days on target<small>${ds.length} days entered</small></span><b>${met} / ${ds.length}</b></div>`
     +(tillPrev!=null?`<div><span>vs ${monthName(pm)}<small>up to day ${cut}</small></span><span style="text-align:right"><b style="color:${x.A>=tillPrev?"var(--ok)":"var(--bad)"}">${x.A>=tillPrev?"+":"−"}${fl(Math.abs(x.A-tillPrev))} L</b><small>${fl(x.A)} vs ${fl(tillPrev)} L</small></span></div>`:"");
@@ -2461,9 +2513,18 @@ function combineDays(secs){
 function statsOf(days){
   let T=0,A=0,TT=0,rem=0; const ts=days.map(d=>d.t).filter(x=>x>0).sort((a,b)=>a-b); const med=ts.length?ts[Math.floor(ts.length/2)]:0;
   let best=null; days.forEach(d=>{ T+=d.t||0; if(d.a!=null){ A+=d.a; TT+=d.t||0; if(!best||d.a>best.a) best=d; } else rem+=d.t||0; });
-  const remDays = med ? rem/med : 0;
-  return { T, A, TT, fail:A-TT, pct: TT?A*100/TT:null, ask: remDays>0.01 ? (T-A)/remDays : null, remDays, best, lastDate: (days.filter(d=>d.a!=null).pop()||{}).date };
+  const mo=((days.find(d=>d&&d.date)||{}).date||"").slice(0,7), nowM=(()=>{ const n=new Date(); return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0"); })();
+  const past = mo && mo < nowM;
+  const remDays = past ? 0 : med ? rem/med : 0;
+  return { T, A, TT, fail:A-TT, pct: TT?A*100/TT:null, ask: remDays>0.01 ? (T-A)/remDays : null, remDays, best, past, lastDate: (days.filter(d=>d.a!=null).pop()||{}).date };
 }
+// Month-end forecast: remaining days are counted by their own targets (handles holidays / combined days)
+function forecastOf(days){ const st=statsOf(days); if(!st.T) return null; const rem=Math.max(0,st.T-st.TT);
+  if(st.past || rem<0.01 || !st.TT) return null;
+  const r=st.A/st.TT, proj=st.A+r*rem;
+  const ent=days.filter(d=>d.a!=null&&d.t>0).slice(-7), t7=ent.reduce((a,d)=>a+d.t,0), a7=ent.reduce((a,d)=>a+d.a,0), r7=t7?a7/t7:null;
+  const proj7=r7==null?null:st.A+r7*rem;
+  return { proj, pct:proj*100/st.T, gap:proj-st.T, proj7, pct7:proj7==null?null:proj7*100/st.T, gap7:proj7==null?null:proj7-st.T, T:st.T, rem, n7:ent.length }; }
 const pctTxt = v => v==null ? "–" : v.toFixed(1)+"%";
 const pctPill = v => v==null ? "–" : `<span class="pill ${v>=100?"g":v<60?"r":"w"}">${v.toFixed(1)}%</span>`;
 function renderDaily(){
@@ -2485,7 +2546,8 @@ function renderDaily(){
     <div class="kpi"><div class="k">Till-date Target</div><div class="v">${fl(st.TT)} L</div><div class="s">Month target ${fl(st.T)} L</div></div>
     <div class="kpi ${st.pct!=null&&st.pct>=100?"good":""}"><div class="k">Achd %</div><div class="v">${pctTxt(st.pct)}</div><div class="meter"><div style="width:${Math.min(100,st.pct||0).toFixed(1)}%"></div></div><div class="s">Failure ${fl(st.fail)} L</div></div>
     <div class="kpi"><div class="k">Asking rate / day</div><div class="v">${st.ask==null?"–":fl(st.ask)+" L"}</div><div class="s">${st.ask==null?"Month complete":"Balance "+fl(st.T-st.A)+" L · "+st.remDays.toFixed(1)+" days left"}</div></div>
-    <div class="kpi"><div class="k">Best day</div><div class="v">${st.best?fl(st.best.a)+" L":"–"}</div><div class="s">${st.best?esc(yLbl(st.best)):""}</div></div>`;
+    <div class="kpi"><div class="k">Best day</div><div class="v">${st.best?fl(st.best.a)+" L":"–"}</div><div class="s">${st.best?esc(yLbl(st.best)):""}</div></div>`
+    + (()=>{ const fc=forecastOf(days); if(!fc) return ""; return `<div class="kpi"><div class="k">Month-end forecast</div><div class="v" style="color:${fc.pct>=100?"var(--ok)":fc.pct<60?"var(--bad)":"var(--warn)"}">${fl(fc.proj)} L</div><div class="s">${pctTxt(fc.pct)} of target · ${fc.gap>=0?"ahead by ":"short by "}${fl(Math.abs(fc.gap))} L${fc.proj7!=null?` · last ${fc.n7} days' pace ${pctTxt(fc.pct7)}`:""}</div></div>`; })();
   // section table
   const tot=statsOf(combineDays(secs));
   $("dSecRows").innerHTML = secs.map(s=>{ const x=statsOf(s.days); return `<tr data-k="${esc(s.key)}" style="cursor:pointer${s.key===D.sec?";background:var(--brand-l)":""}"><td><b>${esc(s.name)}</b></td><td class="n">${fl(x.T)}</td><td class="n">${fl(x.TT)}</td><td class="n"><b>${fl(x.A)}</b></td><td class="n" style="color:${x.fail<0?"var(--bad)":"var(--ok)"}">${fl(x.fail)}</td><td class="n">${pctPill(x.pct)}</td><td class="n">${x.ask==null?"–":fl(x.ask)}</td><td class="n">${x.best?fl(x.best.a)+` <span class="note">${esc(yLbl(x.best))}</span>`:"–"}</td></tr>`; }).join("")
@@ -2960,6 +3022,75 @@ setConn("Connecting…", false);
     paint(); setTimeout(()=>h.classList.remove("theme-anim"),450); });
   paint();
 })();
+
+/* ---------- search: lines, days, months, pages (Ctrl+K) ---------- */
+(function(){
+  const M=$("srchM"), Q=$("srchQ"), R=$("srchRes"); let items=[], sel=0;
+  const MON=["january","february","march","april","may","june","july","august","september","october","november","december"];
+  const ALIAS={ bp:"bp shaft bpshaft bp", jcb:"jcb", jd:"jd john deere", speed:"speed gear speedgear", devender:"small gear shaft smallgear devender", bull:"bull gear bullgear", ring:"ring gear ringgear", axle:"axle axel", scam:"scam shaft" };
+  const nrm=t=>String(t||"").toLowerCase().replace(/&/g," ").replace(/\b([a-z])\s?\.\s?(?=[a-z])/g,"$1").replace(/[^a-z0-9/.\- ]+/g," ").replace(/\s+/g," ").trim();
+  const bandOf=f=>f==null?"":f>=1?"ok":f>=0.6?"mid":"bad";
+  const isAdmin=()=>document.body.dataset.role==="admin", canUp=()=>document.body.dataset.canup!=="0"&&document.body.dataset.role!=="viewer";
+  const goView=v=>{ close(); if(location.hash!=="#"+v) location.hash=v; else route&&route(); window.scrollTo(0,0); };
+  const goDay=(m,d)=>{ close(); DB.month=m; DB.day=dKey(d); DB.dayAnim=true; if(location.hash!=="#dash") location.hash="dash"; renderDash();
+    setTimeout(()=>{ const st=$("dbStrip"); if(st) st.closest(".dcard").scrollIntoView({behavior:"smooth",block:"center"}); },120); };
+  const goMonth=m=>{ close(); DB.month=m; DB.day=""; DB.anim=true; if(location.hash!=="#dash") location.hash="dash"; renderDash(); window.scrollTo(0,0); };
+  function pages(){ return [
+    {g:"Pages",t:"Dashboard",s:"Month overview, today on the floor, lines",ic:"▦",k:"dashboard home overview",run:()=>goView("dash")},
+    {g:"Pages",t:"Report",s:"Target vs achievement for any period",ic:"📈",k:"report period range summary",run:()=>goView("report")},
+    {g:"Pages",t:"Daily T&A",s:"Day-by-day target and achievement, Excel export",ic:"📅",k:"daily t a ta target achievement excel export",run:()=>goView("daily")},
+    canUp()&&{g:"Pages",t:"Upload",s:"Upload the Hard Section workbook",ic:"⬆",k:"upload workbook excel import file",run:()=>goView("upload")},
+    {g:"Pages",t:isAdmin()?"Setup":"My account",s:isAdmin()?"Users, roles and settings":"Your name and password",ic:"⚙",k:isAdmin()?"setup settings users admin password account":"my account password profile settings",run:()=>goView("setup")},
+  ].filter(Boolean); }
+  function build(raw){
+    const q=nrm(raw), out=[], months=dMonths(), m0=(DB.month&&months.includes(DB.month))?DB.month:months[0];
+    const words=q.split(" ").filter(Boolean);
+    const has=(hay)=>words.every(w=>hay.includes(w)||hay.replace(/ /g,"").includes(w));
+    // lines
+    if(m0){ dSections(m0).forEach(sx=>{ const hay=nrm(sx.name)+" "+(ALIAS[sx.key]||"")+" line";
+      if(q && !has(hay)) return; const x=statsOf(sx.days), f=x.TT?x.A/x.TT:null;
+      out.push({g:"Lines · "+monthName(m0),t:sx.name,s:`${fl(x.A)} L of ${fl(x.TT)} L plan to date · month target ${fl(x.T)} L`,ic:f==null?"–":`<b>${Math.round(f*100)}%</b>`,band:bandOf(f),run:()=>{ close(); DB.month=m0; openLine(sx.key); }}); }); }
+    // days: "25", "25 nov", "25/11", "25.11", "nov 25"
+    if(q){ let dd=null, mm=null; let r=q.match(/^(\d{1,2})\s*[\/.\-]\s*(\d{1,2})(?:\s*[\/.\-]\s*\d{2,4})?$/);
+      if(r){ dd=+r[1]; mm=+r[2]; } else { r=q.match(/^(\d{1,2})(?:st|nd|rd|th)?\s*([a-z]+)?$/)||q.match(/^([a-z]+)\s*(\d{1,2})$/);
+        if(r){ const num=/^\d/.test(r[1])?r[1]:r[2], wd=/^\d/.test(r[1])?r[2]:r[1]; dd=+num; if(wd){ const mi=MON.findIndex(n=>wd.length>=3&&n.startsWith(wd)); if(mi<0) dd=null; else mm=mi+1; } } }
+      if(dd&&dd<=31){ let n=0; for(const m of months){ if(mm&&+m.slice(5,7)!==mm) continue; if(!mm&&m!==m0) continue;
+          combineDays(dSections(m)).filter(d=>d.date&&+d.date.slice(8,10)===dd).forEach(d=>{ if(n++>=6) return; const f=d.a!=null&&d.t?d.a/d.t:null;
+            const wd=new Date(d.date+"T00:00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+            out.push({g:"Days",t:wd,s:d.a==null?`Plan ${fl(d.t)} L · not yet achieved`:`${fl(d.a)} L of ${fl(d.t)} L · ${pctTxt(f*100)}`,ic:f==null?"📅":`<b>${Math.round(f*100)}%</b>`,band:bandOf(f),run:()=>goDay(m,d)}); }); } } }
+    // months
+    months.forEach(m=>{ const nm=monthName(m); const hay=nrm(nm)+" "+m+" "+MON[+m.slice(5,7)-1].slice(0,3)+" month";
+      if(!q || !has(hay)) return; const x=statsOf(combineDays(dSections(m))), f=x.TT?x.A/x.TT:null;
+      out.push({g:"Months",t:nm,s:`${crS(x.A)} achieved of ${crS(x.T)} target · ${pctTxt(x.pct)} of plan to date`,ic:"🗓",band:"",run:()=>goMonth(m)}); });
+    // pages
+    pages().forEach(pg=>{ if(q && !has(nrm(pg.t)+" "+pg.k)) return; out.push(pg); });
+    // actions
+    const acts=[{t:"Share the dashboard",s:"WhatsApp picture, A4 or PDF",ic:"↗",k:"share whatsapp pdf a4 print dashboard",run:()=>{ close(); goView("dash"); setTimeout(()=>$("dbShare").click(),250); }},
+      {t:"Switch dark / light",s:"Change the app's look",ic:"◐",k:"dark light mode theme switch",run:()=>{ close(); const b=$("themeTg"); if(b) b.click(); }}];
+    if(q) acts.forEach(a=>{ if(has(nrm(a.t)+" "+a.k)) out.push(Object.assign({g:"Actions"},a)); });
+    if(q && window.FRI) out.push({g:"Ask Friday",t:`Ask Friday: “${raw.trim()}”`,s:"Get the answer from Friday",ic:"✦",run:()=>{ close(); window.FRI.open(); window.FRI.ask(raw.trim()); }});
+    return out;
+  }
+  function paint(){ items=build(Q.value); if(sel>=items.length) sel=0;
+    if(!items.length){ R.innerHTML=`<div class="srch-none">Nothing found. Upload a workbook first, or try a line name like “JCB”.</div>`; return; }
+    let g="", h=""; items.forEach((it,i)=>{ if(it.g!==g){ g=it.g; h+=`<div class="srch-g">${esc(g)}</div>`; }
+      h+=`<button type="button" class="srch-it ${i===sel?"on":""}" data-i="${i}"><span class="si ${it.band||""}">${it.ic}</span><span class="st"><b>${esc(it.t)}</b><small>${esc(it.s||"")}</small></span><span class="go">↵</span></button>`; });
+    R.innerHTML=h; const on=R.querySelector(".srch-it.on"); if(on) on.scrollIntoView({block:"nearest"}); }
+  function open(){ if(document.body.dataset.role===undefined) return; M.classList.add("on"); Q.value=""; sel=0; paint(); setTimeout(()=>Q.focus(),30); }
+  function close(){ M.classList.remove("on"); }
+  Q.addEventListener("input",()=>{ sel=0; paint(); });
+  Q.addEventListener("keydown",e=>{ if(e.key==="ArrowDown"){ e.preventDefault(); sel=Math.min(items.length-1,sel+1); paint(); }
+    else if(e.key==="ArrowUp"){ e.preventDefault(); sel=Math.max(0,sel-1); paint(); }
+    else if(e.key==="Enter"){ e.preventDefault(); const it=items[sel]; if(it) it.run(); }
+    else if(e.key==="Escape"){ e.preventDefault(); close(); } });
+  R.addEventListener("mousemove",e=>{ const b=e.target.closest(".srch-it"); if(b&&+b.dataset.i!==sel){ sel=+b.dataset.i; R.querySelectorAll(".srch-it").forEach(x=>x.classList.toggle("on",+x.dataset.i===sel)); } });
+  R.addEventListener("click",e=>{ const b=e.target.closest(".srch-it"); if(b){ const it=items[+b.dataset.i]; if(it) it.run(); } });
+  M.addEventListener("click",e=>{ if(e.target===M) close(); });
+  $("srchOpen").addEventListener("click",open); $("srchOpen2").addEventListener("click",open);
+  document.addEventListener("keydown",e=>{ const signed=!$("gate")||$("gate").hidden;
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){ if(!signed) return; e.preventDefault(); M.classList.contains("on")?close():open(); }
+    else if(e.key==="/"&&!M.classList.contains("on")&&signed&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||"")){ e.preventDefault(); open(); } });
+})();
 /* ---------- Friday: built-in assistant. Answers from the app's own data; nothing leaves the app. ---------- */
 (function(){
   const MONS=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
@@ -2975,7 +3106,7 @@ setConn("Connecting…", false);
   const L=v=>fl(v)+" L";
   const pc=(a,t)=>t?a*100/t:null;
   const pill=v=>v==null?"–":`<span class="pill ${v>=100?"g":v<60?"r":"w"}">${v.toFixed(1)}%</span>`;
-  const norm=t=>(" "+String(t).toLowerCase().replace(/&/g," and ").replace(/\b([a-z])\s?\.\s?([a-z])\b/g,"$1$2")
+  const norm=t=>(" "+String(t).toLowerCase().replace(/&/g," and ").replace(/\b([a-z])\s?\.\s?(?=[a-z])/g,"$1")
     .replace(/(\d)(st|nd|rd|th)\b/g,"$1").replace(/[?!,;:()"']/g," ").replace(/\s+/g," ").trim()+" ");
   const has=(t,...w)=>w.some(x=>t.includes(" "+x+" "));
   const months=()=>dMonths();
@@ -3081,6 +3212,13 @@ setConn("Connecting…", false);
     const days=combineDays(pickSecs(mo,keys)).filter(d=>d.a!=null); if(!days.length) return `No figures for ${monthName(mo)} yet.`;
     const d=worst?days.slice().sort((a,c)=>pc(a.a,a.t)-pc(c.a,c.t))[0]:days.slice().sort((a,c)=>c.a-a.a)[0];
     return `<b>${worst?"Weakest":"Best"} day · ${keys.length?nameList(keys):"All sections"} · ${monthName(mo)}</b><br>${esc(yLbl(d))}: passed <b>${L(d.a)}</b> against ${L(d.t)} — ${pill(pc(d.a,d.t))}.`; }
+  function forecastAnswer(keys,mo){ if(!dSections(mo).length) return noMonth(mo);
+    const secs=pickSecs(mo,keys), all=combineDays(secs), st=statsOf(all), fc=forecastOf(all), who=keys.length?nameList(keys):"The plant";
+    if(!fc) return `${monthName(mo)} is finished — ${who.toLowerCase()==="the plant"?"the plant":who} ended at <b>${L(st.A)}</b>, ${pill(pc(st.A,st.T))} of the month target.`;
+    let out=`<b>Month-end forecast · ${keys.length?nameList(keys):"All sections"} · ${monthName(mo)}</b><br>At this month's pace: <b>${L(fc.proj)}</b> (${lakhCr(fc.proj)}) — ${pill(fc.pct)} of the ${L(fc.T)} target, ${fc.gap>=0?`<span class="up">ahead by ${L(fc.gap)}</span>`:`<span class="dn">short by ${L(-fc.gap)}</span>`}.`;
+    if(fc.proj7!=null) out+=`<br>At the last ${fc.n7} days' pace: <b>${L(fc.proj7)}</b> — ${pill(fc.pct7)}.`;
+    if(!keys.length){ const R=secs.map(s=>{ const f=forecastOf(s.days); return f?[esc(s.name),fl(f.proj),fl(f.T),pill(f.pct)]:null; }).filter(Boolean); if(R.length) out+=table(["Section","Forecast","Target","%"],R); }
+    return out; }
   function askAnswer(keys,mo){ if(!dSections(mo).length) return noMonth(mo);
     const st=statsOf(combineDays(pickSecs(mo,keys))); const who=keys.length?nameList(keys):"the plant";
     if(st.ask==null) return `${monthName(mo)} is finished — ${who} ended at ${L(st.A)}, ${pill(pc(st.A,st.T))} of the month target ${L(st.T)}.`;
@@ -3142,7 +3280,8 @@ setConn("Connecting…", false);
     else if(howTo && has(t,"install","home screen","app","apk")) out=HELP.install;
     else if(/ (what is|what s|whats|what does|what do|meaning of|matlab) .*(achd|achievement|asking|percent|%|need per day|failure) /.test(t)||/ (achd|asking rate|failure) (means?|matlab) /.test(t)) out=HELP.pct;
     else if(has(t,"compare","comparison","vs","versus","than last month","compared")) { last=(k,p)=>compareAnswer(k,p&&p.k==="month"?p.m:curMonth()); out=compareAnswer(keys,per&&per.k==="month"&&!has(t,"last month","previous month","prev month","pichle mahine","pichla mahina","pichhle mahine")?per.m:curMonth()); }
-    else if(has(t,"summary","summarise","summarize","status","overview","update","brief","how are we doing","how is it going","kaisa chal","report card")) { last=(k,p)=>summaryAnswer(p&&p.k==="month"?p.m:curMonth()); out=summaryAnswer(per&&per.k==="month"?per.m:curMonth()); }
+    else if(has(t,"summary","summarise","summarize","status","overview","update","brief","how are we doing","how is it going","kaisa chal","report card")) { last=(k,p)=>k.length?monthAnswer(k,p&&p.k==="month"?p.m:curMonth()):summaryAnswer(p&&p.k==="month"?p.m:curMonth()); out=keys.length?monthAnswer(keys,per&&per.k==="month"?per.m:curMonth()):summaryAnswer(per&&per.k==="month"?per.m:curMonth()); }
+    else if(has(t,"forecast","forcast","projection","projected","project","month end","month-end","end of month","expected","expect","estimate","kitna hoga","kahan tak","landing","will we reach","will we make")) { last=(k,p)=>forecastAnswer(k,p&&p.k==="month"?p.m:curMonth()); out=forecastAnswer(keys,per&&per.k==="month"?per.m:curMonth()); }
     else if(has(t,"asking","asking rate","required","per day needed","need per day","run rate","remaining","balance","kitna chahiye")) { last=(k,p)=>askAnswer(k,p&&p.k==="month"?p.m:curMonth()); out=askAnswer(keys,per&&per.k==="month"?per.m:curMonth()); }
     else if(has(t,"worst day","worst days","weakest day","lowest day","bad day")) { last=(k,p)=>bestDayAnswer(k,p&&p.k==="month"?p.m:curMonth(),true,each); out=bestDayAnswer(keys,per&&per.k==="month"?per.m:curMonth(),true,each); }
     else if(has(t,"best day","best days","highest day","top day","max day","record day","best date")) { last=(k,p)=>bestDayAnswer(k,p&&p.k==="month"?p.m:curMonth(),false,each); out=bestDayAnswer(keys,per&&per.k==="month"?per.m:curMonth(),false,each); }
