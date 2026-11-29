@@ -705,6 +705,13 @@ html.light .seg{background:rgba(15,23,42,.05)}
 .sh-busy[hidden]{display:none}
 @media (max-width:900px){#shareM .box{padding:14px}.sh-prev{max-height:58vh}}
 @media (max-width:900px){.sharebtn span{display:none}.sharebtn{padding:0 12px}.newdata{flex-wrap:wrap}.newdata .nd-t{flex:1 1 calc(100% - 90px)}}
+/* ---------- page transitions ---------- */
+.view.v-in-r{animation:vInR .34s cubic-bezier(.2,.8,.2,1)}
+.view.v-in-l{animation:vInL .34s cubic-bezier(.2,.8,.2,1)}
+@keyframes vInR{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes vInL{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.side nav.tabs a{transition:background .2s,color .2s,box-shadow .2s}
+@media (prefers-reduced-motion:reduce){.view.v-in-r,.view.v-in-l{animation:none}}
 footer{text-align:center;color:var(--mut);font-size:11.5px;padding:8px 0 30px}
 @media (max-width:700px){
   .appbar .sub{display:none}
@@ -1734,7 +1741,11 @@ $("pwBtn").onclick = async () => {
 const VIEWS=["dash","report","daily","upload","setup"];
 let lastView="";
 function route(){ const h=(location.hash||"").slice(1); let v=VIEWS.includes(h)?h:"dash"; if((document.body.dataset.role==="viewer" || document.body.dataset.canup==="0") && (v==="upload"||v==="entry")) v="report";
-  VIEWS.forEach(x=>{ $("v-"+x).classList.toggle("on",x===v); });
+  const changed = lastView && lastView!==v;
+  VIEWS.forEach(x=>{ const el=$("v-"+x); el.classList.toggle("on",x===v); if(x!==v) el.classList.remove("v-in-r","v-in-l"); });
+  if(changed){ const el=$("v-"+v), dir=VIEWS.indexOf(v)>VIEWS.indexOf(lastView)?"v-in-r":"v-in-l"; el.classList.remove("v-in-r","v-in-l"); void el.offsetWidth; el.classList.add(dir);
+    clearTimeout(el.__vt); el.__vt=setTimeout(()=>el.classList.remove("v-in-r","v-in-l"),420);
+    try{ window.scrollTo({top:0,behavior:"instant"}); }catch(e){ window.scrollTo(0,0); } }
   document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
   if (v==="dash" && lastView!=="dash") DB.anim=true;
   lastView=v;
