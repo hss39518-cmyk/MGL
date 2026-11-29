@@ -662,9 +662,9 @@ body.line-open .fri-btn{display:none}
   .lbox{margin:8px;padding:16px 14px 18px;border-radius:22px}
   .ltitle h2{font-size:26px}
   .lhead{flex-wrap:wrap}
-  .ltitle{order:1;flex:1 1 calc(100% - 150px)}
-  #linePrev{order:0}#lineNext{order:2}.lnav.lx{order:3}
-  #lineMonth{order:4;flex:1 1 100%;max-width:none}
+  .ltitle{order:0;flex:1 1 100%}
+  #linePrev{order:1}#lineNext{order:2}.sharebtn2{order:3;margin-left:auto}.lnav.lx{order:4}
+  #lineMonth{order:5;flex:1 1 100%;max-width:none}
   .lkpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lgrid{grid-template-columns:1fr}
 }
@@ -2191,10 +2191,10 @@ async function buildLineCard(){
   return {cv, name:`MGL-PPC-${s.name.replace(/[^A-Za-z0-9]+/g,"-")}-${m}.png`, title:`MGL PPC · ${s.name} · ${monthName(m)}`};
 }
 /* ---------- A4 sheet (print-ready, white) ---------- */
-const A4={W:1240,H:1754,M:70};
+const A4={W:1240,H:1754,M:70,K:1.6};
 async function a4Base(title, sub){
   try{ await document.fonts.ready; }catch(e){}
-  const {W,H,M}=A4, cv=document.createElement("canvas"); cv.width=W; cv.height=H; const c=cv.getContext("2d");
+  const {W,H,M,K}=A4, cv=document.createElement("canvas"); cv.width=Math.round(W*K); cv.height=Math.round(H*K); const c=cv.getContext("2d"); c.scale(K,K);
   c.fillStyle="#fff"; c.fillRect(0,0,W,H);
   c.fillStyle="#0f1f4b"; c.fillRect(0,0,W,150);
   const logo=await loadImg("icon-192.png"); if(logo){ c.save(); rr(c,M,35,80,80,18); c.clip(); c.drawImage(logo,M,35,80,80); c.restore(); }
@@ -2229,7 +2229,7 @@ function a4Table(c,y,cols,rows,opt){ // cols: [{h,w,al}] ; rows: [[{t,col,bg,b}]
       c.textAlign=k.al==="r"?"right":"left"; c.fillText(t,k.al==="r"?x+k.w-(cell&&cell.bg?22:12):x+12,y+rh/2+7); x+=k.w; });
     c.strokeStyle="#e2e8f0"; c.lineWidth=1; c.beginPath(); c.moveTo(M,y+rh); c.lineTo(M+W,y+rh); c.stroke(); y+=rh; });
   c.textAlign="left"; return y; }
-function a4DayChart(c,y,h,days,cum){ const {W,M}=A4, cw=W-2*M, x0=M+60, w=cw-60;
+function a4DayChart(c,y,h,days,cum,px,pw){ const {W,M}=A4, cw=pw||W-2*M, x0=(px||M)+56, w=cw-56;
   let pts=days; if(cum){ let ct=0,ca=0; pts=days.map(d=>{ ct+=d.t||0; if(d.a!=null) ca+=d.a; return {label:d.label,t:ct,a:d.a!=null?ca:null}; }); }
   const max=Math.max(1,...pts.map(d=>Math.max(d.a||0,d.t||0)))*1.08;
   c.font="400 15px Inter, system-ui, sans-serif"; c.fillStyle="#64748b"; c.strokeStyle="#e2e8f0"; c.lineWidth=1; c.textAlign="right";
@@ -2262,18 +2262,46 @@ async function buildDashA4(){
   return {cv,name:`MGL-PPC-${m}-report`,title:`MGL PPC · ${monthName(m)}`};
 }
 async function buildLineA4(){
-  const m=LP.month, s=dSections(m).find(q=>q.key===LP.key); if(!s) return null; const x=statsOf(s.days);
-  const {cv,c}=await a4Base(s.name+" · "+monthName(m), "Hard passing · daily target vs achievement"+(x.lastDate?"  ·  data up to "+fmtD(x.lastDate):""));
-  a4Kpis(c,310,[{k:"Achieved",v:fl(x.A)+" L",s:lakhCr(x.A)},{k:"Plan to date",v:fl(x.TT)+" L",s:"Month target "+fl(x.T)+" L"},{k:"Achd %",v:pctTxt(x.pct),col:a4Col(x.pct),s:"Failure "+fl(x.fail)+" L"},{k:"Asking / day",v:x.ask==null?"–":fl(x.ask)+" L",s:x.ask==null?"Month complete":"Balance "+fl(Math.max(0,x.T-x.A))+" L"}]);
-  a4H(c,500,"Day by day"); let y=a4DayChart(c,524,220,s.days,false);
-  a4H(c,y+46,"Day-wise");
-  const n=s.days.length, rh=Math.max(24,Math.min(34,Math.floor((A4.H-130-(y+66))/(n+2))));
+  const m=LP.month, secs=dSections(m), s=secs.find(q=>q.key===LP.key); if(!s) return null; const x=statsOf(s.days), idx=secs.indexOf(s);
+  const {cv,c,W,H,M}=await a4Base(s.name+" · "+monthName(m), `Line ${idx+1} of ${secs.length} · hard passing`+(x.lastDate?"  ·  data up to "+fmtD(x.lastDate):""));
+  // 5 boxes
+  const fc=x.fail<0?"#b91c1c":"#047857";
+  const tiles=[{k:"Achieved till date",v:fl(x.A)+" L",s:lakhCr(x.A)},{k:"Target to date",v:fl(x.TT)+" L",s:"Month target "+fl(x.T)+" L"},{k:"Achd %",v:pctTxt(x.pct),col:a4Col(x.pct),s:x.pct==null?"":x.pct>=100?"On target":"Below plan"},{k:"Asking rate / day",v:x.ask==null?"–":fl(x.ask)+" L",s:x.ask==null?"Month complete":"Balance "+fl(Math.max(0,x.T-x.A))+" L"},{k:"Failure",v:fl(x.fail)+" L",col:fc,s:x.fail<0?"short of plan to date":"ahead of plan"}];
+  { const gap=14, w=(W-2*M-gap*4)/5, y=296; tiles.forEach((t,i)=>{ const x0=M+i*(w+gap); rr(c,x0,y,w,108,14); c.fillStyle="#f8fafc"; c.fill(); c.strokeStyle="#e2e8f0"; c.lineWidth=2; c.stroke();
+      c.fillStyle="#64748b"; c.font="600 13px Inter, system-ui, sans-serif"; c.fillText(t.k.toUpperCase(),x0+16,y+28);
+      c.fillStyle=t.col||"#0f172a"; c.font='400 30px "DM Serif Display", Georgia, serif'; c.fillText(t.v,x0+16,y+68);
+      c.fillStyle="#64748b"; c.font="400 13px Inter, system-ui, sans-serif"; c.fillText(t.s,x0+16,y+92); }); }
+  // two charts side by side
+  const half=(W-2*M-24)/2;
+  c.fillStyle="#0f172a"; c.font="700 19px Inter, system-ui, sans-serif"; c.fillText("Cumulative: achieved vs target",M,446); c.fillText("Day by day",M+half+24,446);
+  a4DayChart(c,466,196,s.days,true,M,half); a4DayChart(c,466,196,s.days,false,M+half+24,half);
+  // last 6 months + highlights
+  let y=752; c.fillStyle="#0f172a"; c.font="700 19px Inter, system-ui, sans-serif"; c.fillText("Last 6 months",M,y); c.fillText("Highlights",M+half+24,y);
+  const ms=dMonths().filter(mm=>mm<=m).slice(0,6).reverse(); const mr=ms.map(mm=>{ const z=dSections(mm).find(q=>q.key===LP.key); if(!z) return null; const t=statsOf(z.days); return {l:monthName(mm),A:t.A,T:t.T,sel:mm===m}; }).filter(Boolean);
+  { const top=y+18, rh=Math.min(34,190/Math.max(1,mr.length)), lx=M, bx=M+150, bw=half-150-70, mx=Math.max(1,...mr.map(r=>Math.max(r.A,r.T)));
+    mr.forEach((r,i)=>{ const yy=top+i*rh; c.fillStyle=r.sel?"#0f172a":"#475569"; c.font=`${r.sel?700:500} 14px Inter, system-ui, sans-serif`; c.fillText(r.l,lx,yy+rh/2+5);
+      rr(c,bx,yy+rh/2-8,bw,16,8); c.fillStyle="#f1f5f9"; c.fill(); const aw=Math.max(4,bw*r.A/mx); rr(c,bx,yy+rh/2-8,aw,16,8); c.fillStyle=r.sel?"#ea580c":"#fdba74"; c.fill();
+      const tx=bx+bw*r.T/mx; c.fillStyle="#2563eb"; c.fillRect(tx-1.5,yy+rh/2-12,3,24);
+      const p=r.T?r.A*100/r.T:null; c.textAlign="right"; c.fillStyle=a4Col(p); c.font="700 14px Inter, system-ui, sans-serif"; c.fillText(pctTxt(p),M+half,yy+rh/2+5); c.textAlign="left"; }); }
+  const ds=s.days.filter(d=>d.a!=null), best=ds.slice().sort((a,b)=>b.a-a.a)[0], worst=ds.filter(d=>d.t>0).sort((a,b)=>a.a/a.t-b.a/b.t)[0], met=ds.filter(d=>d.a>=d.t).length;
+  const pm=(()=>{ const [yy,mm]=m.split("-").map(Number); return mm===1?`${yy-1}-12`:`${yy}-${String(mm-1).padStart(2,"0")}`; })();
+  const ps=dSections(pm).find(q=>q.key===LP.key), cut=x.lastDate?+x.lastDate.slice(8):31, tillPrev=ps?ps.days.filter(d=>d.a!=null&&+d.date.slice(8)<=cut).reduce((a,d)=>a+d.a,0):null;
+  const hl=[]; if(best) hl.push(["Best day",yLbl(best),fl(best.a)+" L",pctTxt(best.t?best.a*100/best.t:null)+" of "+fl(best.t)+" L","#0f172a"]);
+  if(worst) hl.push(["Weakest day",yLbl(worst),fl(worst.a)+" L",pctTxt(worst.a*100/worst.t)+" of "+fl(worst.t)+" L","#0f172a"]);
+  hl.push(["Days on target",ds.length+" days entered",met+" / "+ds.length,"","#0f172a"]);
+  if(tillPrev!=null) hl.push(["vs "+monthName(pm),"up to day "+cut,(x.A>=tillPrev?"+":"−")+fl(Math.abs(x.A-tillPrev))+" L",fl(x.A)+" vs "+fl(tillPrev)+" L",x.A>=tillPrev?"#047857":"#b91c1c"]);
+  { const hx=M+half+24, top=y+16, hh=46; hl.forEach((h,i)=>{ const yy=top+i*(hh+6); rr(c,hx,yy,half,hh,10); c.fillStyle="#f8fafc"; c.fill();
+      c.fillStyle="#0f172a"; c.font="600 14px Inter, system-ui, sans-serif"; c.fillText(h[0],hx+14,yy+20); c.fillStyle="#64748b"; c.font="400 12px Inter, system-ui, sans-serif"; c.fillText(h[1],hx+14,yy+37);
+      c.textAlign="right"; c.fillStyle=h[4]; c.font='400 22px "DM Serif Display", Georgia, serif'; c.fillText(h[2],hx+half-14,yy+(h[3]?24:30)); if(h[3]){ c.fillStyle="#64748b"; c.font="400 12px Inter, system-ui, sans-serif"; c.fillText(h[3],hx+half-14,yy+40); } c.textAlign="left"; }); }
+  // full day-wise table
+  y=984; c.fillStyle="#0f172a"; c.font="700 19px Inter, system-ui, sans-serif"; c.fillText("Day-wise",M,y);
+  const n=s.days.length, avail=H-90-(y+14), rh=Math.max(18,Math.min(30,Math.floor(avail/(n+2.2))));
   let ct=0,ca=0; const rows=s.days.map(d=>{ const has=d.a!=null; if(has){ ct+=d.t||0; ca+=d.a; } const p=has&&d.t?d.a*100/d.t:null;
     return [yLbl(d),fl(d.t),has?{t:fl(d.a),b:1}:"–",has?{t:fl(d.a-d.t),col:d.a<d.t?"#b91c1c":"#047857"}:"–",has?{t:pctTxt(p),col:a4Col(p),bg:a4Bg(p),b:1}:"–",has?pctTxt(ct?ca*100/ct:null):"–"]; });
-  rows.push(["TOTAL",fl(x.T),fl(x.A),{t:fl(x.fail),col:x.fail<0?"#b91c1c":"#047857"},{t:pctTxt(x.pct),col:a4Col(x.pct)},""]);
-  a4Table(c,y+66,[{h:"Day",w:260},{h:"Target",w:170,al:"r"},{h:"Achieved",w:170,al:"r"},{h:"Failure",w:170,al:"r"},{h:"Achd %",w:160,al:"r"},{h:"Cum. Achd %",w:170,al:"r"}],rows,{rh,fs:rh<30?15:17,totLast:1});
+  rows.push(["TOTAL",fl(x.T),fl(x.A),{t:fl(x.fail),col:fc},{t:pctTxt(x.pct),col:a4Col(x.pct)},""]);
+  a4Table(c,y+14,[{h:"Day",w:250},{h:"Target",w:170,al:"r"},{h:"Achieved",w:170,al:"r"},{h:"Failure",w:170,al:"r"},{h:"Achd %",w:170,al:"r"},{h:"Cum. Achd %",w:170,al:"r"}],rows,{rh,fs:rh<22?12:rh<26?14:16,totLast:1});
   a4Footer(c);
-  return {cv,name:`MGL-PPC-${s.name.replace(/[^A-Za-z0-9]+/g,"-")}-${m}-report`,title:`MGL PPC · ${s.name} · ${monthName(m)}`};
+  return {cv,name:`MGL-PPC-${s.name.replace(/[^A-Za-z0-9]+/g,"-")}-${m}`,title:`MGL PPC · ${s.name} · ${monthName(m)}`};
 }
 // one-page PDF holding the sheet as a high-quality JPEG
 async function pdfFromCanvas(cv){
@@ -2299,11 +2327,12 @@ async function renderShare(){
   $("shareImg").style.opacity=".35"; $("shareBusy").hidden=false;
   document.querySelectorAll("#shareFmt button").forEach(b=>b.classList.toggle("on",b.dataset.f===SH.fmt));
   try{
-    const r = SH.fmt==="a4" ? (SH.kind==="line"?await buildLineA4():await buildDashA4()) : (SH.kind==="line"?await buildLineCard():await buildDashCard());
+    const r = SH.kind==="line" ? await buildLineA4() : SH.fmt==="a4" ? await buildDashA4() : await buildDashCard();
     if(!r){ toast("No figures to share yet"); closeShare(); return; }
     const png=await new Promise(res=>r.cv.toBlob(res,"image/png"));
     if(SH.url) URL.revokeObjectURL(SH.url); SH.url=URL.createObjectURL(png); $("shareImg").src=SH.url; SH.img=png;
     if(SH.fmt==="a4"){ const pdf=await pdfFromCanvas(r.cv); SH.file=new File([pdf], r.name+".pdf", {type:"application/pdf"}); }
+    else if(SH.kind==="line"){ const jb=await new Promise(res=>r.cv.toBlob(res,"image/jpeg",0.9)); SH.img=png; SH.file=new File([jb], r.name+".jpg", {type:"image/jpeg"}); }
     else SH.file=new File([png], r.name.replace(/\.png$/,"")+".png", {type:"image/png"});
     SH.title=r.title;
     const canSend = isMobile() && navigator.canShare && navigator.canShare({files:[SH.file]});
@@ -2312,7 +2341,7 @@ async function renderShare(){
     $("sharePrint").style.display = SH.fmt==="a4" && !isMobile() ? "" : "none";
     $("shareWa").style.display = SH.fmt==="wa" && !isMobile() ? "" : "none";
     $("shareDl").textContent = SH.fmt==="a4" ? "Download PDF" : "Download picture";
-    $("shareNote").textContent = SH.fmt==="a4" ? "A4 page, ready to print or attach as a PDF." : "Sized for WhatsApp. Send it as a picture.";
+    $("shareNote").textContent = SH.kind==="line" ? (SH.fmt==="a4" ? "The whole line page on one A4 sheet, as a PDF." : "The whole line page as one picture for WhatsApp.") : SH.fmt==="a4" ? "A4 page, ready to print or attach as a PDF." : "Sized for WhatsApp. Send it as a picture.";
   }catch(e){ console.error(e); toast("Couldn't make it on this device"); }
   finally{ btns.forEach(b=>b.disabled=false); $("shareImg").style.opacity="1"; $("shareBusy").hidden=true; }
 }
