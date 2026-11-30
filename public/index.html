@@ -1145,7 +1145,7 @@ html.light .dtop .sub{color:rgba(255,255,255,.65)}
   <div class="row" style="justify-content:flex-end;margin-top:4px"><button type="button" class="btn ghost" id="lineToDaily">Open in Daily T&amp;A</button></div>
 </div></div>
 <div class="modal" id="shareM"><div class="box sharebox">
-  <div class="sh-head"><h3 style="margin:0">Share</h3><div class="seg" id="shareFmt" role="tablist"><button type="button" data-f="wa" class="on">WhatsApp picture</button><button type="button" data-f="a4">A4 sheet (PDF)</button></div></div>
+  <div class="sh-head"><h3 style="margin:0">Share</h3><div class="seg" id="shareFmt" role="tablist"><button type="button" data-f="wa" class="on">WhatsApp picture</button><button type="button" data-f="a4">A4 sheet (PDF)</button><button type="button" data-f="all" id="shareAllBtn">All lines (PDF)</button></div></div>
   <p class="note" id="shareNote" style="margin:6px 0 10px">Sized for WhatsApp. Send it as a picture.</p>
   <div class="sh-prev"><img id="shareImg" alt="Preview"><div class="sh-busy" id="shareBusy" hidden>Preparing…</div></div>
   <div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px;flex-wrap:wrap">
@@ -2315,9 +2315,10 @@ async function buildDashA4(){
   a4Footer(c);
   return {cv,name:`MGL-PPC-${m}-report`,title:`MGL PPC · ${monthName(m)}`};
 }
-async function buildLineA4(){
-  const m=LP.month, secs=dSections(m), s=secs.find(q=>q.key===LP.key); if(!s) return null; const x=statsOf(s.days), idx=secs.indexOf(s);
-  const {cv,c,W,H,M}=await a4Base(s.name+" · "+monthName(m), `Line ${idx+1} of ${secs.length} · hard passing`+(x.lastDate?"  ·  data up to "+fmtD(x.lastDate):""));
+async function buildLineA4(KEY){
+  KEY=KEY||LP.key;
+  const m=LP.month, secs=lineSecs(m), s=secs.find(q=>q.key===KEY); if(!s) return null; const x=statsOf(s.days), idx=secs.indexOf(s);
+  const {cv,c,W,H,M}=await a4Base(s.name+" · "+monthName(m), `${s.total?`All ${secs.length-1} lines combined`:`Line ${idx+1} of ${secs.length-1}`} · hard passing`+(x.lastDate?"  ·  data up to "+fmtD(x.lastDate):""));
   // 5 boxes
   const fc=x.fail<0?"#b91c1c":"#047857";
   const tiles=[{k:"Achieved till date",v:fl(x.A)+" L",s:lakhCr(x.A)},{k:"Target to date",v:fl(x.TT)+" L",s:"Month target "+fl(x.T)+" L"},{k:"Achd %",v:pctTxt(x.pct),col:a4Col(x.pct),s:x.pct==null?"":x.pct>=100?"On target":"Below plan"},{k:"Asking rate / day",v:x.ask==null?"–":fl(x.ask)+" L",s:x.ask==null?"Month complete":"Balance "+fl(Math.max(0,x.T-x.A))+" L"},{k:"Failure",v:fl(x.fail)+" L",col:fc,s:x.fail<0?"short of plan to date":"ahead of plan"}];
@@ -2332,7 +2333,7 @@ async function buildLineA4(){
   a4DayChart(c,466,196,s.days,true,M,half); a4DayChart(c,466,196,s.days,false,M+half+24,half);
   // last 6 months + highlights
   let y=752; c.fillStyle="#0f172a"; c.font="700 19px Inter, system-ui, sans-serif"; c.fillText("Last 6 months",M,y); c.fillText("Highlights",M+half+24,y);
-  const ms=dMonths().filter(mm=>mm<=m).slice(0,6).reverse(); const mr=ms.map(mm=>{ const z=dSections(mm).find(q=>q.key===LP.key); if(!z) return null; const t=statsOf(z.days); return {l:monthName(mm),A:t.A,T:t.T,sel:mm===m}; }).filter(Boolean);
+  const ms=dMonths().filter(mm=>mm<=m).slice(0,6).reverse(); const mr=ms.map(mm=>{ const z=lineSecs(mm).find(q=>q.key===KEY); if(!z) return null; const t=statsOf(z.days); return {l:monthName(mm),A:t.A,T:t.T,sel:mm===m}; }).filter(Boolean);
   { const top=y+18, rh=Math.min(34,190/Math.max(1,mr.length)), lx=M, bx=M+150, bw=half-150-70, mx=Math.max(1,...mr.map(r=>Math.max(r.A,r.T)));
     mr.forEach((r,i)=>{ const yy=top+i*rh; c.fillStyle=r.sel?"#0f172a":"#475569"; c.font=`${r.sel?700:500} 14px Inter, system-ui, sans-serif`; c.fillText(r.l,lx,yy+rh/2+5);
       rr(c,bx,yy+rh/2-8,bw,16,8); c.fillStyle="#f1f5f9"; c.fill(); const aw=Math.max(4,bw*r.A/mx); rr(c,bx,yy+rh/2-8,aw,16,8); c.fillStyle=r.sel?"#ea580c":"#fdba74"; c.fill();
@@ -2340,7 +2341,7 @@ async function buildLineA4(){
       const p=r.T?r.A*100/r.T:null; c.textAlign="right"; c.fillStyle=a4Col(p); c.font="700 14px Inter, system-ui, sans-serif"; c.fillText(pctTxt(p),M+half,yy+rh/2+5); c.textAlign="left"; }); }
   const ds=s.days.filter(d=>d.a!=null), best=ds.slice().sort((a,b)=>b.a-a.a)[0], worst=ds.filter(d=>d.t>0).sort((a,b)=>a.a/a.t-b.a/b.t)[0], met=ds.filter(d=>d.a>=d.t).length;
   const pm=(()=>{ const [yy,mm]=m.split("-").map(Number); return mm===1?`${yy-1}-12`:`${yy}-${String(mm-1).padStart(2,"0")}`; })();
-  const ps=dSections(pm).find(q=>q.key===LP.key), cut=x.lastDate?+x.lastDate.slice(8):31, tillPrev=ps?ps.days.filter(d=>d.a!=null&&+d.date.slice(8)<=cut).reduce((a,d)=>a+d.a,0):null;
+  const ps=lineSecs(pm).find(q=>q.key===KEY), cut=x.lastDate?+x.lastDate.slice(8):31, tillPrev=ps?ps.days.filter(d=>d.a!=null&&+d.date.slice(8)<=cut).reduce((a,d)=>a+d.a,0):null;
   const hl=[]; if(best) hl.push(["Best day",yLbl(best),fl(best.a)+" L",pctTxt(best.t?best.a*100/best.t:null)+" of "+fl(best.t)+" L","#0f172a"]);
   if(worst) hl.push(["Weakest day",yLbl(worst),fl(worst.a)+" L",pctTxt(worst.a*100/worst.t)+" of "+fl(worst.t)+" L","#0f172a"]);
   hl.push(["Days on target",ds.length+" days entered",met+" / "+ds.length,"","#0f172a"]);
@@ -2359,19 +2360,36 @@ async function buildLineA4(){
   return {cv,name:`MGL-PPC-${s.name.replace(/[^A-Za-z0-9]+/g,"-")}-${m}`,title:`MGL PPC · ${s.name} · ${monthName(m)}`};
 }
 // one-page PDF holding the sheet as a high-quality JPEG
-async function pdfFromCanvas(cv){
-  const jb=await new Promise(r=>cv.toBlob(r,"image/jpeg",0.92)); const jpg=new Uint8Array(await jb.arrayBuffer());
+async function pdfFromCanvas(cv){ return pdfFromCanvases([cv], 0.92); }
+async function pdfFromCanvases(cvs, q){
+  const jpgs=[]; for(const cv of cvs){ const jb=await new Promise(r=>cv.toBlob(r,"image/jpeg",q||0.88)); jpgs.push({u:new Uint8Array(await jb.arrayBuffer()),w:cv.width,h:cv.height}); }
   const enc=new TextEncoder(), parts=[], offs=[]; let len=0; const push=b=>{ const u=typeof b==="string"?enc.encode(b):b; parts.push(u); len+=u.length; };
   const obj=(n,body)=>{ offs[n]=len; push(`${n} 0 obj\n`); body(); push("\nendobj\n"); };
-  const PW=595.28, PH=841.89, content=`q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q`;
+  const PW=595.28, PH=841.89, content=`q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q`, N=jpgs.length;
+  // objects: 1 catalog, 2 pages, then per page i: page=3+3i, image=4+3i, content=5+3i
   push("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
   obj(1,()=>push("<< /Type /Catalog /Pages 2 0 R >>"));
-  obj(2,()=>push("<< /Type /Pages /Kids [3 0 R] /Count 1 >>"));
-  obj(3,()=>push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`));
-  obj(4,()=>{ push(`<< /Type /XObject /Subtype /Image /Width ${cv.width} /Height ${cv.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`); push(jpg); push("\nendstream"); });
-  obj(5,()=>push(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`));
-  const xref=len; push(`xref\n0 6\n0000000000 65535 f \n${[1,2,3,4,5].map(n=>String(offs[n]).padStart(10,"0")+" 00000 n \n").join("")}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  obj(2,()=>push(`<< /Type /Pages /Kids [${jpgs.map((_,i)=>(3+3*i)+" 0 R").join(" ")}] /Count ${N} >>`));
+  jpgs.forEach((j,i)=>{ const P=3+3*i;
+    obj(P,()=>push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 ${P+1} 0 R >> >> /Contents ${P+2} 0 R >>`));
+    obj(P+1,()=>{ push(`<< /Type /XObject /Subtype /Image /Width ${j.w} /Height ${j.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${j.u.length} >>\nstream\n`); push(j.u); push("\nendstream"); });
+    obj(P+2,()=>push(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`)); });
+  const last=2+3*N, xref=len;
+  push(`xref\n0 ${last+1}\n0000000000 65535 f \n${Array.from({length:last},(_,k)=>String(offs[k+1]).padStart(10,"0")+" 00000 n \n").join("")}trailer\n<< /Size ${last+1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
   return new Blob(parts,{type:"application/pdf"});
+}
+async function buildAllLinesA4(){
+  const m=LP.month, all=lineSecs(m); if(!all.length) return null; const cvs=[];
+  const secs=all.filter(x=>x.total).concat(all.filter(x=>!x.total));
+  for(const sx of secs){ const r=await buildLineA4(sx.key); if(r) cvs.push(r.cv); await new Promise(res=>setTimeout(res,0)); }
+  if(!cvs.length) return null;
+  // preview: pages side by side, 4 per row
+  const cols=Math.min(4,cvs.length), rows=Math.ceil(cvs.length/cols), tw=300, th=Math.round(tw*cvs[0].height/cvs[0].width), g=16;
+  const pv=document.createElement("canvas"); pv.width=cols*tw+(cols+1)*g; pv.height=rows*th+(rows+1)*g; const c=pv.getContext("2d");
+  c.fillStyle="#d7dde6"; c.fillRect(0,0,pv.width,pv.height);
+  cvs.forEach((cv,i)=>{ const x=g+(i%cols)*(tw+g), y=g+Math.floor(i/cols)*(th+g); c.fillStyle="rgba(15,23,42,.18)"; c.fillRect(x+3,y+4,tw,th); c.drawImage(cv,x,y,tw,th);
+    c.fillStyle="#0f172a"; c.beginPath(); c.arc(x+tw-20,y+th-20,14,0,7); c.fill(); c.fillStyle="#fff"; c.font="600 14px Inter,system-ui,sans-serif"; c.textAlign="center"; c.textBaseline="middle"; c.fillText(String(i+1),x+tw-20,y+th-19); });
+  return {cv:pv,pages:cvs,n:cvs.length,name:`MGL-PPC-All-lines-${m}`,title:`MGL PPC · All lines · ${monthName(m)}`};
 }
 
 /* ---------- share window: preview, choose WhatsApp picture or A4 sheet ---------- */
@@ -2382,21 +2400,25 @@ async function renderShare(){
   $("shareImg").style.opacity=".35"; $("shareBusy").hidden=false;
   document.querySelectorAll("#shareFmt button").forEach(b=>b.classList.toggle("on",b.dataset.f===SH.fmt));
   try{
-    const r = SH.kind==="line" ? await buildLineA4() : SH.fmt==="a4" ? await buildDashA4() : await buildDashCard();
+    $("shareAllBtn").style.display = SH.kind==="line" ? "" : "none";
+    const r = SH.kind==="line" ? (SH.fmt==="all" ? await buildAllLinesA4() : await buildLineA4()) : SH.fmt==="a4" ? await buildDashA4() : await buildDashCard();
     if(!r){ toast("No figures to share yet"); closeShare(); return; }
     const png=await new Promise(res=>r.cv.toBlob(res,"image/png"));
     if(SH.url) URL.revokeObjectURL(SH.url); SH.url=URL.createObjectURL(png); $("shareImg").src=SH.url; SH.img=png;
-    if(SH.fmt==="a4"){ const pdf=await pdfFromCanvas(r.cv); SH.file=new File([pdf], r.name+".pdf", {type:"application/pdf"}); }
+    SH.pages=null;
+    if(SH.fmt==="all"){ const pdf=await pdfFromCanvases(r.pages,0.85); SH.file=new File([pdf], r.name+".pdf", {type:"application/pdf"});
+      SH.pages=[]; for(const pc of r.pages){ const b=await new Promise(res=>pc.toBlob(res,"image/jpeg",0.9)); SH.pages.push(URL.createObjectURL(b)); } }
+    else if(SH.fmt==="a4"){ const pdf=await pdfFromCanvas(r.cv); SH.file=new File([pdf], r.name+".pdf", {type:"application/pdf"}); }
     else if(SH.kind==="line"){ const jb=await new Promise(res=>r.cv.toBlob(res,"image/jpeg",0.9)); SH.img=png; SH.file=new File([jb], r.name+".jpg", {type:"image/jpeg"}); }
     else SH.file=new File([png], r.name.replace(/\.png$/,"")+".png", {type:"image/png"});
     SH.title=r.title;
     const canSend = isMobile() && navigator.canShare && navigator.canShare({files:[SH.file]});
     $("shareSend").style.display = canSend ? "" : "none";
     $("shareCopy").style.display = (SH.fmt==="wa" && navigator.clipboard && window.ClipboardItem) ? "" : "none";
-    $("sharePrint").style.display = SH.fmt==="a4" && !isMobile() ? "" : "none";
+    $("sharePrint").style.display = (SH.fmt==="a4"||SH.fmt==="all") && !isMobile() ? "" : "none";
     $("shareWa").style.display = SH.fmt==="wa" && !isMobile() ? "" : "none";
-    $("shareDl").textContent = SH.fmt==="a4" ? "Download PDF" : "Download picture";
-    $("shareNote").textContent = SH.kind==="line" ? (SH.fmt==="a4" ? "The whole line page on one A4 sheet, as a PDF." : "The whole line page as one picture for WhatsApp.") : SH.fmt==="a4" ? "A4 page, ready to print or attach as a PDF." : "Sized for WhatsApp. Send it as a picture.";
+    $("shareDl").textContent = SH.fmt==="a4"||SH.fmt==="all" ? "Download PDF" : "Download picture";
+    $("shareNote").textContent = SH.fmt==="all" ? `${r.n} pages in one PDF: Total first, then one A4 page per line · ${monthName(LP.month)}.` : SH.kind==="line" ? (SH.fmt==="a4" ? "The whole line page on one A4 sheet, as a PDF." : "The whole line page as one picture for WhatsApp.") : SH.fmt==="a4" ? "A4 page, ready to print or attach as a PDF." : "Sized for WhatsApp. Send it as a picture.";
   }catch(e){ console.error(e); toast("Couldn't make it on this device"); }
   finally{ btns.forEach(b=>b.disabled=false); $("shareImg").style.opacity="1"; $("shareBusy").hidden=true; }
 }
@@ -2406,11 +2428,12 @@ $("shareFmt").addEventListener("click",ev=>{ const b=ev.target.closest("button[d
 $("shareClose").addEventListener("click",closeShare);
 $("shareM").addEventListener("click",ev=>{ if(ev.target.id==="shareM") closeShare(); });
 $("shareSend").addEventListener("click",async()=>{ if(!SH.file) return; try{ await navigator.share({files:[SH.file], title:SH.title}); }catch(e){ if(!(e&&e.name==="AbortError")) toast("Couldn't open sharing — use Download instead"); } });
-$("shareDl").addEventListener("click",()=>{ if(!SH.file) return; save(SH.file.name,SH.file); toast(SH.fmt==="a4"?"PDF downloaded":"Picture downloaded — attach it in WhatsApp"); });
+$("shareDl").addEventListener("click",()=>{ if(!SH.file) return; save(SH.file.name,SH.file); toast(SH.fmt==="a4"||SH.fmt==="all"?"PDF downloaded":"Picture downloaded — attach it in WhatsApp"); });
 $("shareCopy").addEventListener("click",async()=>{ try{ await navigator.clipboard.write([new ClipboardItem({"image/png":SH.img})]); toast("Picture copied — paste it in a WhatsApp chat (Ctrl+V)"); }catch(e){ toast("Couldn't copy here — use Download instead"); } });
 $("shareWa").addEventListener("click",()=>{ window.open("https://web.whatsapp.com/","_blank","noopener"); });
 $("sharePrint").addEventListener("click",()=>{ if(!SH.url) return; const w=window.open("","_blank"); if(!w){ toast("Allow pop-ups to print, or use Download PDF"); return; }
-  w.document.write(`<!DOCTYPE html><html><head><title>${esc(SH.title||"MGL PPC")}</title><style>@page{size:A4;margin:0}html,body{margin:0}img{width:210mm;height:297mm;display:block}</style></head><body><img src="${SH.url}" onload="setTimeout(function(){window.print()},200)"></body></html>`); w.document.close(); });
+  const imgs=SH.pages&&SH.fmt==="all"?SH.pages:[SH.url];
+  w.document.write(`<!DOCTYPE html><html><head><title>${esc(SH.title||"MGL PPC")}</title><style>@page{size:A4;margin:0}html,body{margin:0}img{width:210mm;height:297mm;display:block;page-break-after:always}img:last-child{page-break-after:auto}</style></head><body>${imgs.map(u=>`<img src="${u}">`).join("")}<script>var n=${imgs.length};document.querySelectorAll("img").forEach(function(i){ if(i.complete){ if(--n===0) setTimeout(print,250); } else i.onload=function(){ if(--n===0) setTimeout(print,250); }; });<\/script></body></html>`); w.document.close(); });
 $("dbShare").addEventListener("click",()=>openShare("dash"));
 $("lineShare").addEventListener("click",()=>openShare("line"));
 /* ---------- line detail page ---------- */
@@ -2421,11 +2444,11 @@ function openLine(key){ if(!key) return; LP.key=key; LP.month=DB.month||dMonths(
 function closeLine(fromPop){ const sh=$("lineSheet"); if(sh.hidden) return; sh.hidden=true; document.body.style.overflow=""; document.body.classList.remove("line-open");
   if(!fromPop){ try{ if(history.state&&history.state.mglLine) history.back(); }catch(e){} } }
 function renderLine(){
-  const m=LP.month, secs=dSections(m); let i=secs.findIndex(s=>s.key===LP.key);
-  if(i<0){ const ms=dMonths(); for(const mm of ms){ if(dSections(mm).some(s=>s.key===LP.key)){ LP.month=mm; return renderLine(); } } closeLine(); return; }
+  const m=LP.month, secs=lineSecs(m); let i=secs.findIndex(s=>s.key===LP.key);
+  if(i<0){ const ms=dMonths(); for(const mm of ms){ if(lineSecs(mm).some(s=>s.key===LP.key)){ LP.month=mm; return renderLine(); } } closeLine(); return; }
   const s=secs[i], x=statsOf(s.days);
-  $("lineName").textContent=s.name; $("lineSub").textContent=`Line ${i+1} of ${secs.length} · ${monthName(m)}${x.lastDate?" · data up to "+fmtD(x.lastDate):""}`;
-  $("lineMonth").innerHTML=dMonths().filter(mm=>dSections(mm).some(z=>z.key===LP.key)).map(mm=>`<option value="${mm}"${mm===m?" selected":""}>${monthName(mm)}</option>`).join("");
+  $("lineName").textContent=s.name; $("lineSub").textContent=`${s.total?`All ${secs.length-1} lines combined`:`Line ${i+1} of ${secs.length-1}`} · ${monthName(m)}${x.lastDate?" · data up to "+fmtD(x.lastDate):""}`;
+  $("lineMonth").innerHTML=dMonths().filter(mm=>lineSecs(mm).some(z=>z.key===LP.key)).map(mm=>`<option value="${mm}"${mm===m?" selected":""}>${monthName(mm)}</option>`).join("");
   const pp=x.pct;
   $("lineKpis").innerHTML=`<div class="kpi accent"><div class="k">Achieved till date</div><div class="v">${fl(x.A)} L</div><div class="s">${lakhCr(x.A)}</div></div>
     <div class="kpi"><div class="k">Target to date</div><div class="v">${fl(x.TT)} L</div><div class="s">Month target ${fl(x.T)} L</div></div>
@@ -2434,12 +2457,12 @@ function renderLine(){
     <div class="kpi"><div class="k">Failure</div><div class="v" style="color:${x.fail<0?"var(--bad)":"var(--ok)"}">${fl(x.fail)} L</div><div class="s">${x.fail<0?"short of plan to date":"ahead of plan"}</div></div>`;
   chartCumulative($("lineCum"), s.days); chartDaily($("lineDay"), s.days);
   // last 6 months for this line
-  const ms=dMonths().filter(mm=>mm<=m).slice(0,6).reverse(); const rows=ms.map(mm=>{ const z=dSections(mm).find(q=>q.key===LP.key); if(!z) return null; const y=statsOf(z.days); return {label:monthName(mm).replace(/ (\d{4})$/," '$1").replace(/'(\d\d)(\d\d)$/,"'$2"), A:y.A, T:y.T, sel:mm===m}; }).filter(Boolean);
+  const ms=dMonths().filter(mm=>mm<=m).slice(0,6).reverse(); const rows=ms.map(mm=>{ const z=lineSecs(mm).find(q=>q.key===LP.key); if(!z) return null; const y=statsOf(z.days); return {label:monthName(mm).replace(/ (\d{4})$/," '$1").replace(/'(\d\d)(\d\d)$/,"'$2"), A:y.A, T:y.T, sel:mm===m}; }).filter(Boolean);
   if(rows.length) chartMonths($("lineMon"), rows); else $("lineMon").innerHTML='<p class="note">No earlier months uploaded.</p>';
   // highlights
   const ds=s.days.filter(d=>d.a!=null); const best=ds.slice().sort((a,b)=>b.a-a.a)[0], worst=ds.slice().filter(d=>d.t>0).sort((a,b)=>a.a/a.t-b.a/b.t)[0];
   const pm=(()=>{ const [y,mm]=m.split("-").map(Number); return mm===1?`${y-1}-12`:`${y}-${String(mm-1).padStart(2,"0")}`; })();
-  const ps=dSections(pm).find(q=>q.key===LP.key); const cut=x.lastDate?+x.lastDate.slice(8):31;
+  const ps=lineSecs(pm).find(q=>q.key===LP.key); const cut=x.lastDate?+x.lastDate.slice(8):31;
   const tillPrev=ps?ps.days.filter(d=>d.a!=null&&+d.date.slice(8)<=cut).reduce((a,d)=>a+d.a,0):null;
   const met=ds.filter(d=>d.a>=d.t).length;
   const lfc=forecastOf(s.days);
@@ -2465,7 +2488,7 @@ $("v-dash").addEventListener("click", ev => {
   const sec = ev.target.closest("[data-sec]");
   if(sec && sec.dataset.sec){ openLine(sec.dataset.sec); return; }
   const go = ev.target.closest("[data-go]");
-  if(go){ if(go.dataset.go==="report") openReport(); else openDaily(""); }
+  if(go){ if(go.dataset.go==="report") openReport(); else if(go.dataset.go==="all" && lineSecs(DB.month||dMonths()[0]).some(z=>z.total)) openLine("total"); else openDaily(""); }
 });
 $("v-dash").addEventListener("keydown", ev => { if((ev.key==="Enter"||ev.key===" ") && ev.target.classList.contains("dgo")){ ev.preventDefault(); ev.target.click(); } });
 const dtip=()=>$("dtip"); function hideDTip(){ dtip().style.display="none"; }
@@ -2508,6 +2531,8 @@ const dKey = (d) => d.date+"|"+d.label;
 const yLbl = d => !d?"":(d.date&&/\.\d{1,2}$/.test(d.label)?d.label+"."+d.date.slice(0,4):d.label);
 function dMonths(){ return [...new Set((S.daily||[]).map(d=>d.month))].sort().reverse(); }
 function dSections(month){ return (S.daily||[]).filter(d=>d.month===month).map(d=>Object.assign({},d,{ name: DTA.NAMES[d.key]||d.name })).sort((a,b)=>(a.order||0)-(b.order||0)); }
+function lineSecs(m){ const secs=dSections(m); if(secs.length<2) return secs;
+  return secs.concat([{key:"total",name:"Total (all lines)",total:true,order:9999,days:combineDays(secs)}]); }
 function combineDays(secs){
   const map=new Map();
   secs.forEach(s=>s.days.forEach(d=>{ const k=dKey(d); if(!map.has(k)) map.set(k,{date:d.date,label:d.label,t:0,a:null});
@@ -3051,7 +3076,7 @@ setConn("Connecting…", false);
     const words=q.split(" ").filter(Boolean);
     const has=(hay)=>words.every(w=>hay.includes(w)||hay.replace(/ /g,"").includes(w));
     // lines
-    if(m0){ dSections(m0).forEach(sx=>{ const hay=nrm(sx.name)+" "+(ALIAS[sx.key]||"")+" line";
+    if(m0){ lineSecs(m0).forEach(sx=>{ const hay=nrm(sx.name)+" "+(sx.total?"total all lines combined overall plant":(ALIAS[sx.key]||""))+" line";
       if(q && !has(hay)) return; const x=statsOf(sx.days), f=x.TT?x.A/x.TT:null;
       out.push({g:"Lines · "+monthName(m0),t:sx.name,s:`${fl(x.A)} L of ${fl(x.TT)} L plan to date · month target ${fl(x.T)} L`,ic:f==null?"–":`<b>${Math.round(f*100)}%</b>`,band:bandOf(f),run:()=>{ close(); DB.month=m0; openLine(sx.key); }}); }); }
     // days: "25", "25 nov", "25/11", "25.11", "nov 25"
