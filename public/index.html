@@ -192,7 +192,7 @@ body[data-role="admin"] .na-only{display:none!important}
 .dbar .mark{position:absolute;top:-8px;bottom:-8px;width:2px;background:#0f172a;border-radius:2px}
 .dbar .mark span{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;white-space:nowrap}
 .dbarlbl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut)}
-.dtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.dtiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
 @media (max-width:640px){.dtiles{grid-template-columns:1fr 1fr}}
 .dtile{background:var(--soft);border-radius:16px;padding:12px 14px}
 .dtile b{display:block;font-size:19px;font-weight:700;margin-top:3px;letter-spacing:-.3px}
@@ -764,6 +764,8 @@ html.light .srch-it .si{background:#f1f5f9}
 .srch-ft{display:flex;gap:14px;padding:9px 16px;border-top:1px solid var(--line2);font-size:11.5px;color:var(--mut)}
 @media (max-width:900px){.srch-btn{display:none}#srchM{padding-top:10px}}
 @media (min-width:901px){.srch-ic{display:none}}
+html.light .dtop .name,html.light .dtop .val{color:#fff}
+html.light .dtop .sub{color:rgba(255,255,255,.65)}
 </style>
 </head>
 <body>
@@ -857,11 +859,11 @@ html.light .srch-it .si{background:#f1f5f9}
         <div class="dk" id="dbAchSub"></div>
         <div class="dbar"><div class="fill" id="dbFill"></div><div class="mark" id="dbMark"><span id="dbMarkLbl"></span></div></div>
         <div class="dbarlbl"><span>₹0</span><span id="dbTgtLbl"></span></div>
-        <div class="dfc" id="dbFc" hidden></div>
         <div class="dtiles">
           <div class="dtile"><small>Plan to date</small><b id="dbPlan">–</b><small id="dbPlanS"></small></div>
           <div class="dtile"><small>Asking rate / day</small><b id="dbAsk">–</b><small id="dbAskS"></small></div>
           <div class="dtile"><small>Best day</small><b id="dbBest">–</b><small id="dbBestS"></small></div>
+          <div class="dtile dtile-fc" id="dbFc"><small>Month-end forecast</small><b id="dbFcV">–</b><small id="dbFcS"></small></div>
         </div>
       </div>
       <div class="dcard dtoday"><span class="dmore">Tap a day or line →</span>
@@ -2094,8 +2096,10 @@ function renderDash(){
   $("dbFill").style.width=(Math.min(1,fullPct)*100).toFixed(1)+"%";
   $("dbMark").style.left=`calc(${(Math.min(1,planPct)*100).toFixed(1)}% - 1px)`; $("dbMarkLbl").textContent="Plan to date "+crS(st.TT);
   $("dbTgtLbl").textContent="Target "+crS(st.T);
-  { const fc=forecastOf(days), el=$("dbFc"); if(!fc){ el.hidden=true; } else { el.hidden=false; const b=fc.pct>=100?"g":fc.pct>=60?"w":"r";
-    el.innerHTML=`<span class="dfc-k">Month-end forecast</span><b>${crS(fc.proj)}</b><span class="pill ${b}">${pctTxt(fc.pct)} of target</span><span class="dfc-s">${fc.gap>=0?"ahead by "+crS(fc.gap):"short by "+crS(-fc.gap)}${fc.proj7!=null?` · at last ${fc.n7} days' pace ${crS(fc.proj7)} (${pctTxt(fc.pct7)})`:""}</span>`; } }
+  { const fc=forecastOf(days), v=$("dbFcV"), sb=$("dbFcS");
+    if(!fc){ v.textContent=st.past||!(st.T-st.TT>0.01)?"Month done":"–"; v.style.color=""; sb.textContent=st.past||!(st.T-st.TT>0.01)?"Final "+pctTxt(st.T?st.A*100/st.T:null)+" of target":""; }
+    else { v.textContent=crS(fc.proj); v.style.color=fc.pct>=100?"var(--ok)":fc.pct>=60?"var(--warn)":"var(--bad)";
+      sb.textContent=`${pctTxt(fc.pct)} of target · ${fc.gap>=0?"ahead ":"short "}${crS(Math.abs(fc.gap))}`; } }
   $("dbPlan").textContent=crS(st.TT); $("dbPlanS").textContent=`Short by ${crS(Math.max(0,st.TT-st.A))}`;
   $("dbAsk").textContent=st.ask==null?"Done":crS(st.ask); $("dbAskS").textContent=st.ask==null?"Month complete":`${st.remDays.toFixed(1)} working days left`;
   $("dbBest").textContent=st.best?crS(st.best.a):"–"; $("dbBestS").textContent=st.best?yLbl(st.best):"";
