@@ -663,7 +663,7 @@ body.line-open .fri-btn{display:none}
   .ltitle h2{font-size:26px}
   .lhead{flex-wrap:wrap}
   .ltitle{order:0;flex:1 1 100%}
-  #linePrev{order:1}#lineNext{order:2}.sharebtn2{order:3;margin-left:auto}.lnav.lx{order:4}
+  #linePrev{order:1}#lineNext{order:2}.sharebtn2{order:3;margin-left:auto}.lnav.lx{order:4}.lxl{order:3;margin-left:auto}.lxl:not([hidden])+.sharebtn2{margin-left:0}
   #lineMonth{order:5;flex:1 1 100%;max-width:none}
   .lkpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lgrid{grid-template-columns:1fr}
@@ -766,6 +766,8 @@ html.light .srch-it .si{background:#f1f5f9}
 @media (min-width:901px){.srch-ic{display:none}}
 html.light .dtop .name,html.light .dtop .val{color:#fff}
 html.light .dtop .sub{color:rgba(255,255,255,.65)}
+.lxl{width:auto!important;padding:0 12px!important;gap:6px;display:inline-flex;align-items:center;font:600 13px Inter,system-ui,sans-serif}
+.lxl[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -782,7 +784,6 @@ html.light .dtop .sub{color:rgba(255,255,255,.65)}
   <nav class="tabs"><div class="wrap">
   <a href="#dash" data-v="dash"><i class="ndot" aria-hidden="true"></i><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Dashboard</a>
   <a href="#report" data-v="report"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Report</a>
-  <a href="#daily" data-v="daily"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h2M14 14h2M8 18h2"/></svg>Daily T&amp;A</a>
   <a href="#upload" data-v="upload" class="up-only"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>Upload</a>
   <a href="#setup" data-v="setup"><svg class="i a-only" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><svg class="i na-only" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="a-only">Setup</span><span class="na-only">My account</span></a>
 </div></nav>
@@ -1128,6 +1129,7 @@ html.light .dtop .sub{color:rgba(255,255,255,.65)}
     <button type="button" class="lnav" id="linePrev" aria-label="Previous line">‹</button>
     <div class="ltitle"><small id="lineSub">Line · November 2026</small><h2 id="lineName">Line</h2></div>
     <button type="button" class="lnav" id="lineNext" aria-label="Next line">›</button>
+    <button type="button" class="lnav lxl" id="lineXl" aria-label="Excel report" title="Excel report" hidden><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 13 4 5M13 13l-4 5"/></svg><span>Excel</span></button>
     <button type="button" class="lnav sharebtn2" id="lineShare" aria-label="Share or A4 sheet" title="Share / A4 sheet"><svg class="i" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
     <select id="lineMonth" aria-label="Month"></select>
     <button type="button" class="lnav lx" id="lineClose" aria-label="Close">✕</button>
@@ -1142,7 +1144,7 @@ html.light .dtop .sub{color:rgba(255,255,255,.65)}
     <div class="card"><h3>Highlights</h3><div class="lhl" id="lineHl"></div></div>
   </div>
   <div class="card"><h3>Day-wise</h3><div class="twrap"><table><thead><tr><th>Day</th><th class="n">Target</th><th class="n">Achieved</th><th class="n">Failure</th><th class="n">Achd %</th><th class="n">Cum. Achd %</th></tr></thead><tbody id="lineRows"></tbody></table></div></div>
-  <div class="row" style="justify-content:flex-end;margin-top:4px"><button type="button" class="btn ghost" id="lineToDaily">Open in Daily T&amp;A</button></div>
+  <div class="row" id="lineXlRow" style="justify-content:flex-end;margin-top:4px" hidden><button type="button" class="btn" id="lineToDaily"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 13 4 5M13 13l-4 5"/></svg>Download Excel report</button></div>
 </div></div>
 <div class="modal" id="shareM"><div class="box sharebox">
   <div class="sh-head"><h3 style="margin:0">Share</h3><div class="seg" id="shareFmt" role="tablist"><button type="button" data-f="wa" class="on">WhatsApp picture</button><button type="button" data-f="a4">A4 sheet (PDF)</button><button type="button" data-f="all" id="shareAllBtn">All lines (PDF)</button></div></div>
@@ -1426,9 +1428,9 @@ const XL = (() => {
           else cx+=`<c r="${R}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${esc(v)}</t></is></c>`; });
         rows+=`<row r="${r+1}"${sh.heights[r]?` ht="${sh.heights[r]}" customHeight="1"`:""}>${cx}</row>`; });
       const fr=sh.freeze; const pane=fr?`<pane${fr.c?` xSplit="${fr.c}"`:""}${fr.r?` ySplit="${fr.r}"`:""} topLeftCell="${ref(fr.r||0,fr.c||0)}" activePane="${fr.r&&fr.c?"bottomRight":fr.r?"bottomLeft":"topRight"}" state="frozen"/>`:"";
-      const cols=sh.widths.length?`<cols>${sh.widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols>`:"";
+      const cols=sh.widths.length?`<cols>${sh.widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"${(sh.hiddenCols||[]).includes(i)?' hidden="1"':""}/>`).join("")}</cols>`:"";
       return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:${ref(Math.max(0,sh.rows.length-1),nc-1)}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"${sh===sheets[0]?' tabSelected="1"':""}>${pane}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>${cols}<sheetData>${rows}</sheetData>${sh.filter?`<autoFilter ref="${sh.filter}"/>`:""}${sh.merges.length?`<mergeCells count="${sh.merges.length}">${sh.merges.map(m=>`<mergeCell ref="${m}"/>`).join("")}</mergeCells>`:""}<printOptions horizontalCentered="1"/><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="${sh.paper||9}" orientation="${sh.landscape?"landscape":"portrait"}" fitToWidth="${sh.fitW}" fitToHeight="${sh.fitH}"/><headerFooter><oddFooter>&amp;L&amp;8MGL PPC&amp;C&amp;8&amp;A&amp;R&amp;8Page &amp;P of &amp;N</oddFooter></headerFooter>${sh.charts.length?'<drawing r:id="rId1"/>':""}</worksheet>`;
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="${sh.scale?0:1}"/></sheetPr><dimension ref="A1:${ref(Math.max(0,sh.rows.length-1),nc-1)}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"${sh===sheets[0]?' tabSelected="1"':""}>${pane}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>${cols}<sheetData>${rows}</sheetData>${sh.filter?`<autoFilter ref="${sh.filter}"/>`:""}${sh.merges.length?`<mergeCells count="${sh.merges.length}">${sh.merges.map(m=>`<mergeCell ref="${m}"/>`).join("")}</mergeCells>`:""}<printOptions horizontalCentered="1"/><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="${sh.paper||9}"${sh.scale?` scale="${sh.scale}"`:""} orientation="${sh.landscape?"landscape":"portrait"}" fitToWidth="${sh.fitW}" fitToHeight="${sh.fitH}"/><headerFooter><oddFooter>&amp;L&amp;8MGL PPC&amp;C&amp;8&amp;A&amp;R&amp;8Page &amp;P of &amp;N</oddFooter></headerFooter>${(sh.breaks||[]).length?`<rowBreaks count="${sh.breaks.length}" manualBreakCount="${sh.breaks.length}">${sh.breaks.map(b=>`<brk id="${b}" max="16383" man="1"/>`).join("")}</rowBreaks>`:""}${sh.charts.length?'<drawing r:id="rId1"/>':""}</worksheet>`;
     }
     async function blob(){
       const z=new JSZip();
@@ -1441,10 +1443,10 @@ const XL = (() => {
 <cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>MGL PPC report</dc:title><dc:creator>MGL PPC</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${now}</dcterms:created></cp:coreProperties>`);
       z.file("docProps/app.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>MGL PPC</Application></Properties>`);
-      const q=n=>"'"+n.replace(/'/g,"''")+"'"; const defs=sheets.map((s,i)=>(s.printTitles!=null||s.printCols!=null)?`<definedName name="_xlnm.Print_Titles" localSheetId="${i}">${[s.printCols!=null?`${q(s.name)}!$${colName(s.printCols[0])}:$${colName(s.printCols[1])}`:"",s.printTitles!=null?`${q(s.name)}!$${s.printTitles[0]+1}:$${s.printTitles[1]+1}`:""].filter(Boolean).join(",")}</definedName>`:"").join("")+ sheets.map((s,i)=>s.printArea?`<definedName name="_xlnm.Print_Area" localSheetId="${i}">${q(s.name)}!${s.printArea}</definedName>`:"").join("")
-        + sheets.map((s,i)=>s.filter?`<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">'${s.name.replace(/'/g,"''")}'!${s.filter.replace(/([A-Z]+)(\d+)/g,"$$$1$$$2")}</definedName>`:"").join("");
+      const q=n=>esc("'"+n.replace(/'/g,"''")+"'"); const defs=sheets.map((s,i)=>(s.printTitles!=null||s.printCols!=null)?`<definedName name="_xlnm.Print_Titles" localSheetId="${i}">${[s.printCols!=null?`${q(s.name)}!$${colName(s.printCols[0])}:$${colName(s.printCols[1])}`:"",s.printTitles!=null?`${q(s.name)}!$${s.printTitles[0]+1}:$${s.printTitles[1]+1}`:""].filter(Boolean).join(",")}</definedName>`:"").join("")+ sheets.map((s,i)=>s.printArea?`<definedName name="_xlnm.Print_Area" localSheetId="${i}">${q(s.name)}!${s.printArea}</definedName>`:"").join("")
+        + sheets.map((s,i)=>s.filter?`<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">${q(s.name)}!${s.filter.replace(/([A-Z]+)(\d+)/g,"$$$1$$$2")}</definedName>`:"").join("");
       z.file("xl/workbook.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${sheets.map((s,i)=>`<sheet name="${esc(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets>${defs?`<definedNames>${defs}</definedNames>`:""}</workbook>`);
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${sheets.map((s,i)=>`<sheet name="${esc(s.name)}" sheetId="${i+1}"${s.hidden?' state="hidden"':""} r:id="rId${i+1}"/>`).join("")}</sheets>${defs?`<definedNames>${defs}</definedNames>`:""}</workbook>`);
       z.file("xl/_rels/workbook.xml.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`);
       sheets.forEach((s,i)=>z.file(`xl/worksheets/sheet${i+1}.xml`,sheetXml(s)));
@@ -1519,7 +1521,7 @@ const XL = (() => {
     const axLn=`<c:spPr><a:ln w="9525"><a:solidFill><a:srgbClr val="CBD5E1"/></a:solidFill></a:ln></c:spPr>`;
     const catAx=`<c:catAx><c:axId val="500"/><c:scaling><c:orientation val="${o.reverse?"maxMin":"minMax"}"/></c:scaling><c:delete val="0"/><c:axPos val="${horiz?"l":"b"}"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/>${axLn}${tx(800,"475569")}<c:crossAx val="501"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/>${o.skip?`<c:tickLblSkip val="${o.skip}"/>`:""}<c:noMultiLvlLbl val="0"/></c:catAx>`;
     const valAx=`<c:valAx><c:axId val="501"/><c:scaling><c:orientation val="minMax"/>${o.max!=null?`<c:max val="${o.max}"/>`:""}<c:min val="0"/></c:scaling><c:delete val="0"/><c:axPos val="${horiz?"b":"l"}"/><c:majorGridlines><c:spPr><a:ln w="6350"><a:solidFill><a:srgbClr val="E2E8F0"/></a:solidFill></a:ln></c:spPr></c:majorGridlines><c:numFmt formatCode="${esc(o.axFmt||"#,##0")}" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:spPr><a:ln><a:noFill/></a:ln></c:spPr>${tx(800,"64748B")}<c:crossAx val="500"/><c:crosses val="${o.reverse?"max":"autoZero"}"/><c:crossBetween val="between"/>${o.major?`<c:majorUnit val="${o.major}"/>`:""}</c:valAx>`;
-    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><c:roundedCorners val="0"/><c:chart><c:title><c:tx><c:rich><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="1200" b="1"/></a:pPr><a:r><a:rPr lang="en-US" sz="1200" b="1"><a:solidFill><a:srgbClr val="0F172A"/></a:solidFill><a:latin typeface="Calibri"/></a:rPr><a:t>${esc(o.title)}</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/></c:title><c:autoTitleDeleted val="0"/><c:plotArea><c:layout/>${groups}${catAx}${valAx}<c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr></c:plotArea>${o.legend===false?"":`<c:legend><c:legendPos val="t"/><c:overlay val="0"/>${tx(900,"334155")}</c:legend>`}<c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart><c:spPr><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:ln w="9525"><a:solidFill><a:srgbClr val="E2E8F0"/></a:solidFill></a:ln></c:spPr><c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr><a:latin typeface="Calibri"/></a:defRPr></a:pPr><a:endParaRPr lang="en-US"/></a:p></c:txPr></c:chartSpace>`;
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><c:roundedCorners val="0"/><c:chart>${o.title?`<c:title><c:tx><c:rich><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="1200" b="1"/></a:pPr><a:r><a:rPr lang="en-US" sz="1200" b="1"><a:solidFill><a:srgbClr val="0F172A"/></a:solidFill><a:latin typeface="Calibri"/></a:rPr><a:t>${esc(o.title)}</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/></c:title><c:autoTitleDeleted val="0"/>`:'<c:autoTitleDeleted val="1"/>'}<c:plotArea><c:layout/>${groups}${catAx}${valAx}<c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr></c:plotArea>${o.legend===false?"":`<c:legend><c:legendPos val="t"/><c:overlay val="0"/>${tx(900,"334155")}</c:legend>`}<c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart><c:spPr><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:ln w="9525"><a:solidFill><a:srgbClr val="E2E8F0"/></a:solidFill></a:ln></c:spPr><c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr><a:latin typeface="Calibri"/></a:defRPr></a:pPr><a:endParaRPr lang="en-US"/></a:p></c:txPr></c:chartSpace>`;
   }
   return { book, kit, colName, ref, chart };
 })();
@@ -2473,13 +2475,15 @@ function renderLine(){
   let ct=0,ca=0;
   $("lineRows").innerHTML=s.days.map(d=>{ const has=d.a!=null; if(has){ ct+=d.t||0; ca+=d.a; } const f=has?d.a-d.t:null;
     return `<tr${has?"":' style="opacity:.55"'}><td><b>${esc(yLbl(d))}</b></td><td class="n">${fl(d.t)}</td><td class="n">${has?`<b>${fl(d.a)}</b>`:"–"}</td><td class="n" style="color:${f==null?"inherit":f<0?"var(--bad)":"var(--ok)"}">${has?fl(f):"–"}</td><td class="n">${has?pctPill(d.t?d.a*100/d.t:null):"–"}</td><td class="n">${has?pctTxt(ct?ca*100/ct:null):"–"}</td></tr>`; }).join("");
+  $("lineXl").hidden=!s.total; $("lineXlRow").style.display=s.total?"":"none";
   $("linePrev").onclick=()=>{ LP.key=secs[(i-1+secs.length)%secs.length].key; renderLine(); };
   $("lineNext").onclick=()=>{ LP.key=secs[(i+1)%secs.length].key; renderLine(); };
 }
 $("lineClose").addEventListener("click",()=>closeLine());
 $("lineSheet").addEventListener("click",ev=>{ if(ev.target.id==="lineSheet") closeLine(); });
 $("lineMonth").addEventListener("change",()=>{ LP.month=$("lineMonth").value; renderLine(); });
-$("lineToDaily").addEventListener("click",()=>{ const k=LP.key, mm=LP.month; closeLine(); setTimeout(()=>{ DB.month=mm; openDaily(k); },30); });
+const runXl=()=>exportPagesXlsx().catch(e=>toast("Export failed: "+(e.message||e)));
+$("lineToDaily").addEventListener("click",runXl); $("lineXl").addEventListener("click",runXl);
 document.addEventListener("keydown",ev=>{ if($("lineSheet").hidden) return; if(ev.key==="Escape") closeLine(); else if(ev.key==="ArrowLeft") $("linePrev").click(); else if(ev.key==="ArrowRight") $("lineNext").click(); });
 window.addEventListener("popstate",()=>{ if(!$("lineSheet").hidden) closeLine(true); });
 window.addEventListener("hashchange",()=>{ if(!$("lineSheet").hidden) closeLine(true); });
@@ -2488,7 +2492,7 @@ $("v-dash").addEventListener("click", ev => {
   const sec = ev.target.closest("[data-sec]");
   if(sec && sec.dataset.sec){ openLine(sec.dataset.sec); return; }
   const go = ev.target.closest("[data-go]");
-  if(go){ if(go.dataset.go==="report") openReport(); else if(go.dataset.go==="all" && lineSecs(DB.month||dMonths()[0]).some(z=>z.total)) openLine("total"); else openDaily(""); }
+  if(go){ if(go.dataset.go==="report") openReport(); else if(go.dataset.go==="all"){ const ls=lineSecs(DB.month||dMonths()[0]); if(ls.length) openLine(ls.some(z=>z.total)?"total":ls[0].key); } }
 });
 $("v-dash").addEventListener("keydown", ev => { if((ev.key==="Enter"||ev.key===" ") && ev.target.classList.contains("dgo")){ ev.preventDefault(); ev.target.click(); } });
 const dtip=()=>$("dtip"); function hideDTip(){ dtip().style.display="none"; }
@@ -2839,6 +2843,117 @@ async function exportDailyXlsx(){
   cg.printArea=`$A$1:$J$${g0+42+Math.max(14,Math.round(ns*1.9)+4)}`;
   save(`MGL-PPC-Daily-TA-${m}.xlsx`, await B.blob()); toast("Excel report downloaded");
 }
+/* ---------- Excel laid out like the Total / line pages ---------- */
+async function exportPagesXlsx(){
+  if(typeof JSZip==="undefined"){ toast("Excel export needs the internet once. Reload and try again."); return; }
+  const m=LP.month, all=lineSecs(m); if(!all.length){ toast("No data to export"); return; }
+  const order=all.filter(x=>x.total).concat(all.filter(x=>!x.total)), nLines=all.filter(x=>!x.total).length;
+  const B=XL.book(), S=XL.kit(B), q=n=>"'"+n.replace(/'/g,"''")+"'";
+  const line=["thin","D9DEE7"];
+  const T={
+    lab: B.style({font:{b:1,sz:8,color:"64748B"},fill:"F8FAFC",border:{l:line,r:line,t:line},align:{v:"center",indent:1}}),
+    val: c=>B.style({font:{b:1,sz:15,color:c||"0F172A"},fmt:'#,##0.00" L"',fill:"FFFFFF",border:{l:line,r:line},align:{v:"center",indent:1}}),
+    pc:  c=>B.style({font:{b:1,sz:15,color:c},fmt:"0.0%",fill:"FFFFFF",border:{l:line,r:line},align:{v:"center",indent:1}}),
+    txt: B.style({font:{b:1,sz:13,color:"0F172A"},fill:"FFFFFF",border:{l:line,r:line},align:{v:"center",indent:1}}),
+    sub: B.style({font:{sz:8,color:"64748B"},fill:"FFFFFF",border:{l:line,r:line,b:line},align:{v:"center",indent:1}}),
+    sec: B.style({font:{b:1,sz:11,color:"0F172A"}}),
+    hlL: B.style({font:{sz:10,color:"0F172A"},fill:"F1F5F9",border:{t:["thin","FFFFFF"]},align:{v:"center",indent:1}}),
+    hlS: B.style({font:{sz:8,color:"64748B"},fill:"F1F5F9",border:{b:["thin","FFFFFF"]},align:{v:"center",indent:1}}),
+    hlV: c=>B.style({font:{b:1,sz:12,color:c||"0F172A"},fill:"F1F5F9",border:{t:["thin","FFFFFF"]},align:{h:"right",v:"center"}}),
+    hlVS:B.style({font:{sz:8,color:"64748B"},fill:"F1F5F9",border:{b:["thin","FFFFFF"]},align:{h:"right",v:"center"}}),
+    dat: B.style({font:{sz:8,color:"94A3B8"}}),
+  };
+  const col=f=>f==null?"0F172A":f>=1?"047857":f<0.6?"B91C1C":"C2410C";
+  const YL=d=>!d?"":(d.date&&/\.\d{1,2}$/.test(d.label)?d.label+"."+d.date.slice(0,4):d.label);
+  const pm=(()=>{ const [y,mm]=m.split("-").map(Number); return mm===1?`${y-1}-12`:`${y}-${String(mm-1).padStart(2,"0")}`; })();
+  const C_A="EA580C", C_T="2563EB";
+  const cd=B.sheet("Chart data"); cd.hidden=1; const CD=[]; const put=(r,c,v)=>{ (CD[r]||(CD[r]=[]))[c]={v,s:T.dat}; };
+  order.forEach((sx,idx)=>{
+    const sh=B.sheet(sx.total?"Total":sx.name), x=statsOf(sx.days), fc=forecastOf(sx.days), pp=x.TT?x.A/x.TT:null;
+    sh.cols([11,11,11,11,11,11,11,11,11,11]); sh.landscape=false; sh.scale=92; sh.fitW=0; sh.fitH=0;
+    const li=all.filter(z=>!z.total).indexOf(sx);
+    headBlock(sh,S,10,`${sx.name} · ${monthName(m)}`,`${sx.total?`All ${nLines} lines combined`:`Line ${li+1} of ${nLines}`} · hard passing · values in ₹ lakh${x.lastDate?" · data up to "+fmtD(x.lastDate):""}`);
+    // tiles (5 across, 2 columns each)
+    const tiles=[
+      {l:"ACHIEVED TILL DATE",v:x.A,s:T.val(),sub:lakhCr(x.A)},
+      {l:"TARGET TO DATE",v:x.TT,s:T.val(),sub:"Month target "+fl(x.T)+" L"},
+      {l:"ACHD %",v:pp,s:T.pc(col(pp)),sub:pp==null?"":pp>=1?"On or above plan":pp<0.6?"Well below plan":"Below plan"},
+      {l:"ASKING RATE / DAY",v:x.ask==null?"—":x.ask,s:x.ask==null?T.txt:T.val(),sub:x.ask==null?"Month complete":"Balance "+fl(Math.max(0,x.T-x.A))+" L"},
+      {l:"FAILURE",v:x.fail,s:T.val(x.fail<0?"B91C1C":"047857"),sub:x.fail<0?"short of plan to date":"ahead of plan"}];
+    const r1=[],r2=[],r3=[]; tiles.forEach((t,i)=>{ const c=i*2; r1[c]={v:t.l,s:T.lab}; r1[c+1]={v:null,s:T.lab}; r2[c]={v:t.v,s:t.s}; r2[c+1]={v:null,s:t.s}; r3[c]={v:t.sub,s:T.sub}; r3[c+1]={v:null,s:T.sub}; });
+    const a=sh.row(r1,{h:18}), b=sh.row(r2,{h:28}), c3=sh.row(r3,{h:16});
+    tiles.forEach((t,i)=>{ sh.merge(a,i*2,a,i*2+1); sh.merge(b,i*2,b,i*2+1); sh.merge(c3,i*2,c3,i*2+1); });
+    sh.blank();
+    // chart data (columns L–P, R–T; outside the print area)
+    const days=sx.days, lastA=days.reduce((k,z,i)=>z.a!=null?i:k,-1);
+    const L=[],DT=[],DA=[],CT=[],CA=[]; let ct=0, ca=0;
+    days.forEach((z,i)=>{ ct+=z.t||0; if(z.a!=null) ca+=z.a; L.push(z.label); DT.push(z.t||0); DA.push(z.a); CT.push(ct); CA.push(i<=lastA?ca:null); });
+    const ms=dMonths().filter(mm=>mm<=m).slice(0,6).reverse();
+    const MR=ms.map(mm=>{ const z=lineSecs(mm).find(qq=>qq.key===sx.key); if(!z) return null; const y=statsOf(z.days); return {l:monthName(mm),A:y.A,T:y.T}; }).filter(Boolean);
+    const d0=sh.r, dataRows=Math.max(days.length,MR.length)+1;
+    // section titles row for the two charts
+    sh.row([{v:"Cumulative: achieved vs target",s:T.sec},null,null,null,null,{v:"Day by day",s:T.sec}],{h:20});
+    const base=idx*9, CL=k=>XL.colName(base+k);
+    ["Date","Day target","Day achieved","Cum. target","Cum. achieved",null,"Month","Achieved","Target"].forEach((h,k)=>{ if(h) put(0,base+k,(k===0?sx.name+" · ":"")+h); });
+    days.forEach((z,i)=>{ put(i+1,base,L[i]); put(i+1,base+1,DT[i]); put(i+1,base+2,DA[i]); put(i+1,base+3,CT[i]); put(i+1,base+4,CA[i]); });
+    MR.forEach((z,i)=>{ put(i+1,base+6,z.l); put(i+1,base+7,z.A); put(i+1,base+8,z.T); });
+    const chartTop=sh.r, chartRows=21;
+    for(let i=0;i<chartRows;i++) sh.row([],{h:15});
+    const R=(k,cnt)=>`${q(cd.name)}!$${CL(k)}$2:$${CL(k)}$${1+cnt}`;
+    const nd=days.length;
+    sh.chart(XL.chart({title:"",cats:{ref:R(0,nd),vals:L},axFmt:"#,##0",
+      groups:[{type:"line",series:[{name:"Achieved",ref:R(4,nd),vals:CA,color:C_A,w:31750},{name:"Target",ref:R(3,nd),vals:CT,color:C_T,dash:1,w:22225}]}]}), chartTop,0,chartTop+chartRows,5);
+    sh.chart(XL.chart({title:"",cats:{ref:R(0,nd),vals:L},axFmt:"#,##0",
+      groups:[{type:"bar",gap:45,series:[{name:"Achieved",ref:R(2,nd),vals:DA,color:C_A}]},{type:"line",series:[{name:"Target",ref:R(1,nd),vals:DT,color:C_T,noLine:1,msize:8}]}]}), chartTop,5,chartTop+chartRows,10);
+    sh.r=Math.max(sh.r, chartTop+chartRows); sh.blank();
+    // last 6 months chart + highlights
+    sh.rows[sh.r]=(sh.rows[sh.r]||[]); sh.rows[sh.r][0]={v:"Last 6 months",s:T.sec}; sh.rows[sh.r][5]={v:"Highlights",s:T.sec}; sh.heights[sh.r]=20; sh.r++;
+    const hTop=sh.r;
+    const ds=days.filter(d=>d.a!=null), best=ds.slice().sort((p,q2)=>q2.a-p.a)[0], worst=ds.filter(d=>d.t>0).sort((p,q2)=>p.a/p.t-q2.a/q2.t)[0];
+    const ps=lineSecs(pm).find(qq=>qq.key===sx.key), cut=x.lastDate?+x.lastDate.slice(8):31, tillPrev=ps?ps.days.filter(d=>d.a!=null&&+d.date.slice(8)<=cut).reduce((s2,d)=>s2+d.a,0):null;
+    const met=ds.filter(d=>d.a>=d.t).length;
+    const HL=[];
+    if(fc) HL.push(["Month-end forecast",`at this month's pace${fc.proj7!=null?" · last "+fc.n7+" days: "+fl(fc.proj7)+" L":""}`,fl(fc.proj)+" L",pctTxt(fc.pct)+" of "+fl(fc.T)+" L",col(fc.pct/100)]);
+    if(best) HL.push(["Best day",YL(best),fl(best.a)+" L",pctTxt(best.t?best.a*100/best.t:null)+" of "+fl(best.t)+" L"]);
+    if(worst) HL.push(["Weakest day",YL(worst),fl(worst.a)+" L",pctTxt(worst.a*100/worst.t)+" of "+fl(worst.t)+" L"]);
+    HL.push(["Days on target",ds.length+" days entered",met+" / "+ds.length,""]);
+    if(tillPrev!=null) HL.push(["vs "+monthName(pm),"up to day "+cut,(x.A>=tillPrev?"+":"−")+fl(Math.abs(x.A-tillPrev))+" L",fl(x.A)+" vs "+fl(tillPrev)+" L",x.A>=tillPrev?"047857":"B91C1C"]);
+    const monRows=Math.max(15, HL.length*2+1);
+    for(let i=0;i<monRows;i++){ const row=sh.rows[sh.r]||[]; const k=Math.floor(i/2), h=HL[k];
+      if(h && i<HL.length*2){ if(i%2===0){ row[5]={v:h[0],s:T.hlL}; row[6]={v:null,s:T.hlL}; row[7]={v:null,s:T.hlL}; row[8]={v:h[2],s:T.hlV(h[4])}; row[9]={v:null,s:T.hlV(h[4])}; }
+        else { row[5]={v:h[1],s:T.hlS}; row[6]={v:null,s:T.hlS}; row[7]={v:null,s:T.hlS}; row[8]={v:h[3],s:T.hlVS}; row[9]={v:null,s:T.hlVS}; } }
+      sh.rows[sh.r]=row; sh.heights[sh.r]=i%2===0?19:15; if(h && i<HL.length*2){ sh.merge(sh.r,5,sh.r,7); sh.merge(sh.r,8,sh.r,9); } sh.r++; }
+    if(MR.length) sh.chart(XL.chart({title:"",cats:{ref:R(6,MR.length),vals:MR.map(z=>z.l)},dir:"bar",reverse:1,axFmt:"#,##0",
+      groups:[{type:"bar",gap:50,series:[{name:"Achieved",ref:R(7,MR.length),vals:MR.map(z=>z.A),color:C_A},{name:"Month target",ref:R(8,MR.length),vals:MR.map(z=>z.T),color:"93C5FD"}]}]}), hTop,0,hTop+monRows,5);
+    sh.blank();
+    sh.breaks=[sh.r]; sh.center=1;
+    // lines table (Total only)
+    if(sx.total){
+      sh.row([{v:"Lines",s:T.sec}],{h:20});
+      const hh=["Line",null,"Month target","Target to date","Achieved","Failure","Achd %","Asking / day","Forecast","Forecast %"];
+      const hr=sh.row(hh.map(v=>({v,s:S.h})),{h:30}); sh.merge(hr,0,hr,1);
+      all.filter(z=>!z.total).forEach(z=>{ const y=statsOf(z.days), f=forecastOf(z.days), p2=y.TT?y.A/y.TT:null;
+        const r=sh.row([{v:z.name,s:S.txb},{v:null,s:S.txb},{v:y.T,s:S.lk},{v:y.TT,s:S.lk},{v:y.A,s:S.lk},{v:y.fail,s:S.lk},{v:p2,s:S.pcBand(p2)},y.ask==null?{v:"–",s:S.dash}:{v:y.ask,s:S.lk},f?{v:f.proj,s:S.lk}:{v:"–",s:S.dash},f?{v:f.pct/100,s:S.pcBand(f.pct/100)}:{v:"–",s:S.dash}],{h:15}); sh.merge(r,0,r,1); });
+      const r=sh.row([{v:"TOTAL",s:S.txbtot},{v:null,s:S.txbtot},{v:x.T,s:S.lktot},{v:x.TT,s:S.lktot},{v:x.A,s:S.lktot},{v:x.fail,s:S.lktot},{v:pp,s:S.pctot},x.ask==null?{v:"–",s:S.dashtot}:{v:x.ask,s:S.lktot},fc?{v:fc.proj,s:S.lktot}:{v:"–",s:S.dashtot},fc?{v:fc.pct/100,s:S.pctot}:{v:"–",s:S.dashtot}],{h:20}); sh.merge(r,0,r,1);
+      sh.blank();
+    }
+    // day-wise
+    sh.row([{v:"Day-wise",s:T.sec}],{h:20});
+    const dh=sh.row(["Day",null,"Target","Achieved","Failure","Achd %","Cum. target","Cum. achieved","Cum. Achd %",null].map(v=>({v,s:S.h})),{h:28}); sh.merge(dh,0,dh,1); sh.merge(dh,8,dh,9);
+    sh.printTitles=[dh,dh];
+    let qt=0,qa=0;
+    days.forEach(d=>{ const has=d.a!=null; if(has){ qt+=d.t||0; qa+=d.a; }
+      const r=sh.row([{v:YL(d),s:has?S.txb:S.txPlan},{v:null,s:has?S.txb:S.txPlan},{v:d.t,s:has?S.lk:S.lkPlan},has?{v:d.a,s:S.lk}:{v:"–",s:S.dash},has?{v:d.a-d.t,s:S.lk}:{v:"–",s:S.dash},
+        has?{v:d.t?d.a/d.t:null,s:S.pcBand(d.t?d.a/d.t:null)}:{v:"–",s:S.dash},has?{v:qt,s:S.lk}:{v:"–",s:S.dash},has?{v:qa,s:S.lk}:{v:"–",s:S.dash},has?{v:qt?qa/qt:null,s:S.pc}:{v:"–",s:S.dash},{v:null,s:has?S.pc:S.dash}],{h:15});
+      sh.merge(r,0,r,1); sh.merge(r,8,r,9); });
+    const tr=sh.row([{v:"TOTAL",s:S.txbtot},{v:null,s:S.txbtot},{v:x.T,s:S.lktot},{v:x.A,s:S.lktot},{v:x.fail,s:S.lktot},{v:pp,s:S.pctot},{v:x.TT,s:S.lktot},{v:x.A,s:S.lktot},{v:pp,s:S.pctot},{v:null,s:S.pctot}],{h:19}); sh.merge(tr,0,tr,1); sh.merge(tr,8,tr,9);
+    sh.blank(); sh.row([{v:"Grey rows = days still to come (target only). Failure = achieved − target. Achd % = achieved ÷ target for the days entered.",s:S.note}]); sh.merge(sh.r-1,0,sh.r-1,9);
+    sh.printArea=`$A$1:$J$${sh.r}`;
+  });
+  CD.forEach((row,r)=>{ cd.rows[r]=row; }); cd.r=CD.length; cd.cols(Array(order.length*9).fill(12));
+  B.sheets.splice(B.sheets.indexOf(cd),1); B.sheets.push(cd);
+  save(`MGL-PPC-${m}-Total-and-lines.xlsx`, await B.blob()); toast("Excel report downloaded");
+}
 $("xlRep").onclick = () => exportReportXlsx().catch(e=>toast("Export failed: "+(e.message||e)));
 $("xlDaily").onclick = () => exportDailyXlsx().catch(e=>toast("Export failed: "+(e.message||e)));
 /* ---------- upload: generic sheets ---------- */
@@ -3067,7 +3182,7 @@ setConn("Connecting…", false);
   function pages(){ return [
     {g:"Pages",t:"Dashboard",s:"Month overview, today on the floor, lines",ic:"▦",k:"dashboard home overview",run:()=>goView("dash")},
     {g:"Pages",t:"Report",s:"Target vs achievement for any period",ic:"📈",k:"report period range summary",run:()=>goView("report")},
-    {g:"Pages",t:"Daily T&A",s:"Day-by-day target and achievement, Excel export",ic:"📅",k:"daily t a ta target achievement excel export",run:()=>goView("daily")},
+    {g:"Pages",t:"Total (all lines)",s:"All lines combined, with the Excel report",ic:"Σ",k:"total all lines combined daily t a ta excel export report",run:()=>{ close(); DB.month=DB.month||dMonths()[0]; openLine("total"); }},
     canUp()&&{g:"Pages",t:"Upload",s:"Upload the Hard Section workbook",ic:"⬆",k:"upload workbook excel import file",run:()=>goView("upload")},
     {g:"Pages",t:isAdmin()?"Setup":"My account",s:isAdmin()?"Users, roles and settings":"Your name and password",ic:"⚙",k:isAdmin()?"setup settings users admin password account":"my account password profile settings",run:()=>goView("setup")},
   ].filter(Boolean); }
@@ -3278,7 +3393,7 @@ setConn("Connecting…", false);
       +`<div class="fri-copy"><button type="button" class="fri-chip" data-copy="1">Copy as text</button></div>`; }
   const HELP={
     upload:"<b>Uploading</b>: open <b>Upload</b> in the menu and drop in the Hard Section Production Value Excel file. Only the Admin, or people with the Hard Section box ticked in Setup, can upload.",
-    excel:"<b>Excel reports</b>: open <b>Daily T&A</b> or <b>Report</b> and tap the <b>Excel</b> button. The Daily T&A file has Summary, Charts, Day-wise and Month comparison sheets, all set for A4.",
+    excel:"<b>Excel reports</b>: open the <b>Total</b> page (Dashboard → View details) and tap <b>Excel</b>. It has a Total sheet and one sheet per line, laid out like the app pages, set for A4. The <b>Report</b> page also has an Excel button for any date range.",
     users:"<b>Adding people</b>: the Admin opens <b>Setup → Users & access</b>, adds name, employee code and password, then picks View only or Can upload.",
     password:"<b>Changing your password</b>: tap your name at the bottom of the menu, then <b>Change password</b>.",
     install:"<b>Install as an app</b>: on phone, Chrome ⋮ → <b>Add to Home screen</b>. On PC, click the install icon at the right end of Chrome's address bar.",
