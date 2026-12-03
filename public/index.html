@@ -2475,7 +2475,7 @@ function renderLine(){
   let ct=0,ca=0;
   $("lineRows").innerHTML=s.days.map(d=>{ const has=d.a!=null; if(has){ ct+=d.t||0; ca+=d.a; } const f=has?d.a-d.t:null;
     return `<tr${has?"":' style="opacity:.55"'}><td><b>${esc(yLbl(d))}</b></td><td class="n">${fl(d.t)}</td><td class="n">${has?`<b>${fl(d.a)}</b>`:"–"}</td><td class="n" style="color:${f==null?"inherit":f<0?"var(--bad)":"var(--ok)"}">${has?fl(f):"–"}</td><td class="n">${has?pctPill(d.t?d.a*100/d.t:null):"–"}</td><td class="n">${has?pctTxt(ct?ca*100/ct:null):"–"}</td></tr>`; }).join("");
-  $("lineXl").hidden=!s.total; $("lineXlRow").style.display=s.total?"":"none";
+  $("lineXl").hidden=false; $("lineXlRow").style.display="";
   $("linePrev").onclick=()=>{ LP.key=secs[(i-1+secs.length)%secs.length].key; renderLine(); };
   $("lineNext").onclick=()=>{ LP.key=secs[(i+1)%secs.length].key; renderLine(); };
 }
@@ -2847,7 +2847,8 @@ async function exportDailyXlsx(){
 async function exportPagesXlsx(){
   if(typeof JSZip==="undefined"){ toast("Excel export needs the internet once. Reload and try again."); return; }
   const m=LP.month, all=lineSecs(m); if(!all.length){ toast("No data to export"); return; }
-  const order=all.filter(x=>x.total).concat(all.filter(x=>!x.total)), nLines=all.filter(x=>!x.total).length;
+  const one=LP.key&&LP.key!=="total"?all.find(x=>x.key===LP.key):null;
+  const order=one?[one]:all.filter(x=>x.total).concat(all.filter(x=>!x.total)), nLines=all.filter(x=>!x.total).length;
   const B=XL.book(), S=XL.kit(B), q=n=>"'"+n.replace(/'/g,"''")+"'";
   const line=["thin","D9DEE7"];
   const T={
@@ -2952,7 +2953,7 @@ async function exportPagesXlsx(){
   });
   CD.forEach((row,r)=>{ cd.rows[r]=row; }); cd.r=CD.length; cd.cols(Array(order.length*9).fill(12));
   B.sheets.splice(B.sheets.indexOf(cd),1); B.sheets.push(cd);
-  save(`MGL-PPC-${m}-Total-and-lines.xlsx`, await B.blob()); toast("Excel report downloaded");
+  save(one?`MGL-PPC-${m}-${one.name.replace(/[^A-Za-z0-9]+/g,"-")}.xlsx`:`MGL-PPC-${m}-Total-and-lines.xlsx`, await B.blob()); toast("Excel report downloaded");
 }
 $("xlRep").onclick = () => exportReportXlsx().catch(e=>toast("Export failed: "+(e.message||e)));
 $("xlDaily").onclick = () => exportDailyXlsx().catch(e=>toast("Export failed: "+(e.message||e)));
