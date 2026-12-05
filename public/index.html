@@ -776,6 +776,12 @@ html.light .dtop .sub{color:rgba(255,255,255,.65)}
 .bk-t td{white-space:nowrap}
 .bk-t td.fam{font-weight:700}
 .bk-t tfoot td{font-weight:800;background:rgba(245,158,11,.16);border-top:2px solid var(--line)}
+.bk-t tbody tr.click{cursor:pointer}
+.bk-t tbody tr.click:hover td{background:rgba(37,99,235,.07)}
+.bk-cf{margin-bottom:10px}
+.bk-cw{max-height:560px;overflow:auto}
+.bk-c thead th{position:sticky;top:0;background:var(--card,#fff);z-index:1}
+.bk-c td.pn{white-space:normal;min-width:160px}
 html.light .bk-t tfoot td{background:#fde9b8}
 .bk-t .pcb{display:inline-block;min-width:44px;text-align:center;padding:2px 8px;border-radius:999px;font-weight:700;font-size:12px}
 .bk-t .pcb.ok{background:rgba(16,185,129,.18);color:#10b981}.bk-t .pcb.mid{background:rgba(245,158,11,.18);color:#d97706}.bk-t .pcb.bad{background:rgba(242,103,79,.18);color:#ef4444}
@@ -929,6 +935,10 @@ body.no-blank .side nav.tabs a[data-v="blank"],body.no-blank nav.tabs a[data-v="
         <div class="twrap"><table class="bk-t"><thead><tr><th>Sr.</th><th>Family</th><th class="n">Plan</th><th class="n">Opening WIP (Qty)</th><th class="n">Opening WIP (₹ L)</th><th class="n">TD Blank (Qty)</th><th class="n">TD Blank (₹ L)</th><th class="n">MTD Blank (Qty)</th><th class="n">MTD Blank (₹ L)</th><th class="n">Total Available (WIP + MTD)</th><th class="n">Blank Received % (MTD ÷ Plan)</th><th class="n">Plan Coverage % (WIP + MTD) ÷ Plan</th><th class="n">Blank Balance to Receive</th></tr></thead><tbody id="bkRows"></tbody><tfoot id="bkFoot"></tfoot></table></div>
         <p class="note" id="bkNote"></p></div>
       <div class="card"><h3>Opening WIP | WIP + MTD vs Plan vs Actual (MTD) · qty in lakh <span class="note">· plan coverage % above each family</span></h3><div id="bkChart" class="bk-chart"></div></div>
+      <div class="card" id="bkComp"><h3>Component-wise <span class="note">· only parts with plan</span> <span class="pill" id="bkCompN"></span></h3>
+        <div class="grid bk-cf"><div><label>Search component</label><input type="search" id="bkQ" placeholder="MS No., part name or customer" autocomplete="off"></div><div><label>Family</label><select id="bkFam"></select></div></div>
+        <div class="twrap bk-cw"><table class="bk-t bk-c"><thead><tr><th>Family</th><th>MS No.</th><th>Part name</th><th>Customer</th><th class="n">Plan</th><th class="n">Opening WIP</th><th class="n">TD Blank</th><th class="n">MTD Blank</th><th class="n">Total Available (WIP + MTD)</th><th class="n">Plan Coverage %</th><th class="n">Balance to Receive</th></tr></thead><tbody id="bkCRows"></tbody><tfoot id="bkCFoot"></tfoot></table></div>
+        <p class="note">Tap a family in the table above to see only its components. MTD counts blanks only up to the part's need (plan − opening WIP).</p></div>
     </div>
   </section>
   <section class="view" id="v-daily">
@@ -3416,10 +3426,15 @@ const BLK = (() => {
       const need=Math.max(0,x.p-x.w), b=Math.min(cum[ms]||0,need); cum[ms]=(cum[ms]||0)+q; const a=Math.min(cum[ms],need);
       if(d.date===date){ F[x.f].td+=a-b; F[x.f].tdV+=(a-b)*x.r/1e5; } }); });
     Object.entries(cum).forEach(([ms,c])=>{ const x=P[ms], u=Math.min(c,Math.max(0,x.p-x.w)); F[x.f].mtd+=u; F[x.f].mtdV+=u*x.r/1e5; });
+    const tdP={}; days.filter(d=>d.date===date).forEach(d=>Object.entries(d.q||{}).forEach(([ms,q])=>{ tdP[ms]=(tdP[ms]||0)+q; }));
+    const fo=Object.fromEntries(FAMS.map((f,i)=>[f,i]));
+    const parts=plan.parts.filter(x=>x.p>0).map(x=>{ const need=Math.max(0,x.p-x.w), c=cum[x.m]||0, mtd=Math.min(c,need), before=Math.min(c-(tdP[x.m]||0),need), td=mtd-Math.max(0,before);
+      const avail=Math.min(x.p,x.w+mtd); return { m:x.m, f:x.f, n:x.n, c:x.c, rate:x.r, plan:x.p, wip:x.w, td, mtd, rcv:c, avail, cov:Math.min(1,avail/x.p), bal:Math.max(0,x.p-avail) }; })
+      .sort((a,b)=>(fo[a.f]-fo[b.f])||String(a.m).localeCompare(String(b.m),undefined,{numeric:true}));
     const rows=FAMS.map(f=>{ const r=F[f]; r.avail=r.plan>0?Math.min(r.plan,r.wip+r.mtd):r.wip+r.mtd; r.rec=r.plan>0?Math.min(1,r.mtd/r.plan):null; r.cov=r.plan>0?Math.min(1,r.avail/r.plan):null; r.bal=Math.max(0,r.plan-r.avail); return r; });
     const t={f:"TOTAL"}; ["plan","wip","wipV","td","tdV","mtd","mtdV","avail","bal"].forEach(k=>t[k]=rows.reduce((a,r)=>a+r[k],0));
     t.rec=t.plan>0?Math.min(1,t.mtd/t.plan):null; t.cov=t.plan>0?Math.min(1,t.avail/t.plan):null;
-    return { rows, tot:t, rawTd, rawMtd, unknown, hasDay:days.some(d=>d.date===date), nDays:days.length, plan };
+    return { rows, parts, tot:t, rawTd, rawMtd, unknown, hasDay:days.some(d=>d.date===date), nDays:days.length, plan };
   }
 
   /* ---- page ---- */
@@ -3461,7 +3476,22 @@ const BLK = (() => {
     const notC=R.rawMtd-t.mtd, unk=Object.keys(R.unknown);
     $("bkNote").innerHTML=`Blanks count only up to what each part still needs (its plan − opening WIP).${notC>0.5?` <b>${fmtN(notC)}</b> of the ${fmtN(R.rawMtd)} blanks received this month are not counted (no plan, or the part is already covered).`:""}${st.date&&!R.hasDay?" No Vendor Blank Report for this date, so TD is 0.":""}${unk.length?` <b style="color:var(--bad)">${unk.length} MS No. in the Vendor Blank Report are not in the Plan Master: ${unk.slice(0,12).map(esc).join(", ")}${unk.length>12?"…":""}.</b>`:""}`;
     $("bkChart").innerHTML=chartSvg(R.rows);
+    document.querySelectorAll("#bkRows tr").forEach((el,i)=>{ el.classList.add("click"); el.title="Show components"; el.onclick=()=>{ st.fam=R.rows[i].f; $("bkQ").value=""; renderComp(); $("bkComp").scrollIntoView({behavior:"smooth",block:"start"}); }; });
+    st.R=R; renderComp();
   }
+  function renderComp(){
+    const R=st.R; if(!R) return;
+    $("bkFam").innerHTML=`<option value="">All families</option>`+FAMS.map(f=>`<option value="${f}"${f===st.fam?" selected":""}>${FNAME[f]}</option>`).join("");
+    const q=$("bkQ").value.trim().toLowerCase();
+    const L=R.parts.filter(p=>(!st.fam||p.f===st.fam)&&(!q||[p.m,p.n,p.c,FNAME[p.f]].some(v=>String(v||"").toLowerCase().includes(q))));
+    $("bkCompN").textContent=`${L.length} of ${R.parts.length} parts`;
+    const tr=p=>`<tr><td>${FNAME[p.f]}</td><td class="fam">${esc(p.m)}</td><td class="pn">${esc(p.n)}</td><td>${esc(p.c)}</td><td class="n">${fmtN(p.plan)}</td><td class="n">${fmtN(p.wip)}</td><td class="n">${fmtN(p.td)}</td><td class="n">${fmtN(p.mtd)}</td><td class="n">${fmtN(p.avail)}</td><td class="n">${pcB(p.cov)}</td><td class="n">${fmtN(p.bal)}</td></tr>`;
+    $("bkCRows").innerHTML=L.length?L.map(tr).join(""):`<tr><td colspan="11" class="note" style="text-align:center;padding:16px">No component matches "${esc(q)}"${st.fam?" in "+FNAME[st.fam]:""}.</td></tr>`;
+    const s=k=>L.reduce((a,p)=>a+p[k],0), tp=s("plan"), ta=s("avail");
+    $("bkCFoot").innerHTML=L.length?`<tr><td colspan="4" class="fam">Total (${L.length} parts)</td><td class="n">${fmtN(tp)}</td><td class="n">${fmtN(s("wip"))}</td><td class="n">${fmtN(s("td"))}</td><td class="n">${fmtN(s("mtd"))}</td><td class="n">${fmtN(ta)}</td><td class="n">${pcB(tp?Math.min(1,ta/tp):null)}</td><td class="n">${fmtN(s("bal"))}</td></tr>`:"";
+  }
+  $("bkQ").oninput=()=>renderComp();
+  $("bkFam").onchange=()=>{ st.fam=$("bkFam").value; renderComp(); };
   function chartSvg(rows){
     const W=1200, H=470, L=46, Rr=14, top=58, base=330, n=rows.length, gw=(W-L-Rr)/n, bw=Math.min(26,(gw-22)/4);
     const vals=rows.map(r=>[r.wip/1e5,r.avail/1e5,r.plan/1e5,r.mtd/1e5]);
@@ -3515,6 +3545,18 @@ const BLK = (() => {
     sh.merge(sh.r-1,0,sh.r-1,1);
     sh.row([],{h:8});
     sh.row([{v:"OPENING WIP | OPENING WIP + MTD vs Plan vs Actual (MTD) - Qty in Lakh | Plan Coverage % shown above family",s:S.ct},...Array(12).fill({v:"",s:S.ct})],{h:22}); sh.merge(sh.r-1,0,sh.r-1,12);
+    { const cs=B.sheet("Components"); cs.cols([12,12,30,16,10,10,9,9,11,10,11]); cs.paper=9; cs.landscape=false; cs.fitW=1; cs.fitH=0;
+      cs.row([{v:(st.date?"Date:- "+fmtD(st.date):"Month:- "+monthName(st.month))+"   ·   Component-wise (parts with plan)",s:S.date}],{h:20}); cs.merge(cs.r-1,0,cs.r-1,10); cs.row([],{h:6});
+      const ch=cs.row(["Family","MS No.","Part Name","Customer","PLAN  "+mLong,"Opening WIP (Qty)","TD Blank (Qty)","MTD Blank (Qty)","Total Available (WIP + MTD)","Plan Coverage %","Balance to Receive (Qty)"].map(v=>({v,s:S.h})),{h:42}); cs.printTitles=[ch,ch]; cs.freeze={r:ch+1};
+      const sl=st_({align:{h:"left",indent:1}}), slb=st_({font:{b:1},align:{h:"left",indent:1}}), slw=st_({align:{h:"left",wrap:1,indent:1}});
+      const c0=cs.r+1;
+      R.parts.forEach(p=>{ const n=cs.r+1;
+        cs.row([{v:FNAME[p.f].toUpperCase(),s:sl},{v:/^\d+$/.test(p.m)?+p.m:p.m,s:slb},{v:p.n,s:slw},{v:p.c,s:sl},{v:p.plan,s:S.int},{v:p.wip,s:S.int},{v:p.td,s:S.n0},{v:p.mtd,s:S.n0},
+          {v:p.avail,f:`MIN(E${n},F${n}+H${n})`,s:S.int},{v:p.cov,f:`IF(E${n}>0,MIN(1,I${n}/E${n}),"-")`,s:S.pc},{v:p.bal,f:`MAX(0,E${n}-I${n})`,s:S.int}],{h:18}); });
+      const cL=cs.r, cT=cL+1, cS=c=>`SUM(${c}${c0}:${c}${cL})`, T=k=>R.parts.reduce((a,p)=>a+p[k],0);
+      cs.row([{v:`Grand Total (${R.parts.length} parts)`,s:S.tc},{v:"",s:S.tc},{v:"",s:S.tc},{v:"",s:S.tc},...[["E","plan"],["F","wip"],["G","td"],["H","mtd"],["I","avail"]].map(([c,k])=>({v:T(k),f:cS(c),s:S.tint})),
+        {v:T("plan")?Math.min(1,T("avail")/T("plan")):"-",f:`IF(E${cT}>0,MIN(1,I${cT}/E${cT}),"-")`,s:S.tpc},{v:T("bal"),f:cS("K"),s:S.tint}],{h:24}); cs.merge(cs.r-1,0,cs.r-1,3);
+      cs.filter=`A${ch+1}:K${cL}`; }
     const cd=B.sheet("Chart data"); cd.hidden=1; cd.cols([24,12,12,12,12]);
     const qs="'"+sh.name.replace(/'/g,"''")+"'", fI=c=>`TEXT(${c},"[>=100000]##\\,##\\,##0;#,##0")`;
     const lab=r=>{ const g=fmtN; return `${r.cov==null?"-":Math.round(r.cov*100)+"%"}\n${FNAME[r.f].toUpperCase()}\nOpening WIP ${g(r.wip)}\nWIP+MTD ${g(r.avail)}\nPlan ${g(r.plan)}\nAct ${g(r.mtd)}`; };
