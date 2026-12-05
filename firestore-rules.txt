@@ -19,9 +19,15 @@ service cloud.firestore {
       allow write: if isAdmin() || (id.matches('daily-.*') && canUpload('hard'));
     }
 
-    // Future data types (e.g. forging plan vs achievement) live under modules/<type>/...
+    // Who can see a data type kept under modules/<type> (e.g. the Blank Report): admins, people who can upload it,
+    // and people the admin ticked under "Can see" in Setup.
+    function canSee(k) {
+      return isAdmin() || canUpload(k) || (canRead() && profile().get('see', {}).get(k, false) == true);
+    }
+
+    // Data types such as the Blank Report live under modules/<type>/...
     match /modules/{mod}/{rest=**} {
-      allow read: if canRead();
+      allow read: if canSee(mod);
       allow write: if canUpload(mod);
     }
 

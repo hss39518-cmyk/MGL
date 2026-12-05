@@ -768,6 +768,26 @@ html.light .dtop .name,html.light .dtop .val{color:#fff}
 html.light .dtop .sub{color:rgba(255,255,255,.65)}
 .lxl{width:auto!important;padding:0 12px!important;gap:6px;display:inline-flex;align-items:center;font:600 13px Inter,system-ui,sans-serif}
 .lxl[hidden]{display:none!important}
+
+/* ---------- Blank Report ---------- */
+.bk-filt .grid{grid-template-columns:repeat(2,minmax(0,220px))}
+.bk-t th{white-space:normal;min-width:76px;font-size:11px;line-height:1.25;vertical-align:bottom}
+.bk-t th:nth-child(2){min-width:96px}
+.bk-t td{white-space:nowrap}
+.bk-t td.fam{font-weight:700}
+.bk-t tfoot td{font-weight:800;background:rgba(245,158,11,.16);border-top:2px solid var(--line)}
+html.light .bk-t tfoot td{background:#fde9b8}
+.bk-t .pcb{display:inline-block;min-width:44px;text-align:center;padding:2px 8px;border-radius:999px;font-weight:700;font-size:12px}
+.bk-t .pcb.ok{background:rgba(16,185,129,.18);color:#10b981}.bk-t .pcb.mid{background:rgba(245,158,11,.18);color:#d97706}.bk-t .pcb.bad{background:rgba(242,103,79,.18);color:#ef4444}
+.bk-chart{width:100%;overflow-x:auto}
+.bk-chart svg{width:100%;min-width:760px;height:auto;display:block;color:var(--ink)}
+.bk-sum{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:13px}
+.bk-sum td,.bk-sum th{padding:6px 8px;border-bottom:1px solid var(--line2);text-align:right}
+.bk-sum td:first-child,.bk-sum th:first-child{text-align:left}
+#v-blank .twrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+#v-blank .card{min-width:0}
+@media (max-width:640px){.bk-filt .grid{grid-template-columns:1fr 1fr}#bkKpis{grid-template-columns:1fr 1fr}#bkKpis .v{font-size:22px}}
+body.no-blank .side nav.tabs a[data-v="blank"],body.no-blank nav.tabs a[data-v="blank"]{display:none!important}
 </style>
 </head>
 <body>
@@ -784,6 +804,7 @@ html.light .dtop .sub{color:rgba(255,255,255,.65)}
   <nav class="tabs"><div class="wrap">
   <a href="#dash" data-v="dash"><i class="ndot" aria-hidden="true"></i><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Dashboard</a>
   <a href="#report" data-v="report"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Report</a>
+  <a href="#blank" data-v="blank"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15v-3M12 15V9M17 15v-5"/></svg>Blank Report</a>
   <a href="#upload" data-v="upload" class="up-only"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>Upload</a>
   <a href="#setup" data-v="setup"><svg class="i a-only" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><svg class="i na-only" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="a-only">Setup</span><span class="na-only">My account</span></a>
 </div></nav>
@@ -897,6 +918,19 @@ html.light .dtop .sub{color:rgba(255,255,255,.65)}
   </section>
 
   <!-- DAILY -->
+  <section class="view" id="v-blank">
+    <div class="pagehead"><div><h2>Blank Report</h2><p>Family-wise production plan vs opening WIP + blank received</p></div>
+      <div class="row"><button type="button" class="btn ghost" id="bkXl"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 13 4 5M13 13l-4 5"/></svg>Excel</button></div></div>
+    <div class="card bk-filt"><div class="grid"><div><label>Month</label><select id="bkMonth"></select></div><div><label>Date</label><select id="bkDate"></select></div></div><p class="note" id="bkInfo"></p></div>
+    <div class="card" id="bkEmpty" style="display:none"><p id="bkEmptyMsg" style="margin:0"></p></div>
+    <div id="bkBody" style="display:none">
+      <div class="kpis" id="bkKpis"></div>
+      <div class="card"><h3>Family-Wise Production Plan vs Opening WIP + Blank Received <span class="pill" id="bkAsOf"></span></h3>
+        <div class="twrap"><table class="bk-t"><thead><tr><th>Sr.</th><th>Family</th><th class="n">Plan</th><th class="n">Opening WIP (Qty)</th><th class="n">Opening WIP (₹ L)</th><th class="n">TD Blank (Qty)</th><th class="n">TD Blank (₹ L)</th><th class="n">MTD Blank (Qty)</th><th class="n">MTD Blank (₹ L)</th><th class="n">Total Available (WIP + MTD)</th><th class="n">Blank Received % (MTD ÷ Plan)</th><th class="n">Plan Coverage % (WIP + MTD) ÷ Plan</th><th class="n">Blank Balance to Receive</th></tr></thead><tbody id="bkRows"></tbody><tfoot id="bkFoot"></tfoot></table></div>
+        <p class="note" id="bkNote"></p></div>
+      <div class="card"><h3>Opening WIP | WIP + MTD vs Plan vs Actual (MTD) · qty in lakh <span class="note">· plan coverage % above each family</span></h3><div id="bkChart" class="bk-chart"></div></div>
+    </div>
+  </section>
   <section class="view" id="v-daily">
     <div class="pagehead"><div><h2>Daily Target vs Achieved</h2><p id="dHead">Hard passing · values in ₹ lakh</p></div></div>
     <div class="card">
@@ -959,7 +993,7 @@ html.light .dtop .sub{color:rgba(255,255,255,.65)}
       <h3>Upload Files</h3>
       <label class="drop" id="drop" for="upFile">
         <svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
-        <div><b>Tap to choose</b> or drop the <b>Hard Section Production Value</b> workbook here.</div>
+        <div><b>Tap to choose</b> or drop the <b>Hard Section Production Value</b> workbook, the <b>Monthly Plan Master</b> or the <b>Vendor Blank Report</b> here.</div>
         <div class="note" style="margin-top:6px">The app reads every month sheet in it (daily target vs achieved for each line, in ₹ lakh). Uploading again replaces those months.</div>
       </label>
       <input type="file" id="upFile" accept=".xlsx,.xlsm" multiple style="display:none">
@@ -981,6 +1015,14 @@ html.light .dtop .sub{color:rgba(255,255,255,.65)}
           <span class="note" id="tvaMsg"></span>
         </div>
         <div class="prog" id="tvaProg"><div></div></div>
+      </div>
+    </div>
+
+    <!-- Blank Report import -->
+    <div id="bkBox" style="display:none">
+      <div class="card"><h3>Blank Report files found</h3>
+        <div id="bkUpPlan"></div><div id="bkUpDays"></div>
+        <div class="row" style="margin-top:12px"><button class="btn" id="bkImport">Import</button><button class="btn ghost" id="bkCancel">Cancel</button><span class="note" id="bkMsg"></span></div>
       </div>
     </div>
 
@@ -1079,8 +1121,9 @@ html.light .dtop .sub{color:rgba(255,255,255,.65)}
         <div><label>Access</label><select id="nuRole"><option value="viewer" selected>View only</option><option value="editor">Can upload</option><option value="admin">Admin (full access)</option></select></div>
       </div>
       <div id="nuPermsW" style="margin-top:12px;display:none"><label>Can upload</label><div class="perms" id="nuPerms"></div></div>
+      <div style="margin-top:12px"><label>Can see</label><div class="perms" id="nuSee"></div></div>
       <div class="row" style="margin-top:12px"><button class="btn" id="nuAdd" type="button">Add user</button><span class="note" id="nuMsg"></span></div>
-      <div class="seen-sum" id="seenSum"></div><div class="tw" style="margin-top:8px"><table><thead><tr><th>Name</th><th>Login</th><th>Access</th><th>Can upload</th><th>Last seen</th></tr></thead><tbody id="userRows"></tbody></table></div>
+      <div class="seen-sum" id="seenSum"></div><div class="tw" style="margin-top:8px"><table><thead><tr><th>Name</th><th>Login</th><th>Access</th><th>Can upload</th><th>Can see</th><th>Last seen</th></tr></thead><tbody id="userRows"></tbody></table></div>
     </div>
     <div class="card">
       <h3>My account</h3>
@@ -1422,7 +1465,8 @@ const XL = (() => {
       let rows="";
       sh.rows.forEach((cells,r)=>{ if(!cells) return; let cx="";
         cells.forEach((c,ci)=>{ if(c==null) return; const o=(typeof c==="object"&&!(c instanceof Date))?c:{v:c}; const s=o.s||0, v=o.v, R=ref(r,ci);
-          if(v==null||v===""||(typeof v==="number"&&!isFinite(v))) cx+=`<c r="${R}" s="${s}"/>`;
+          if(o.f){ const isN=typeof v==="number"&&isFinite(v); cx+=`<c r="${R}" s="${s}"${!isN&&v!=null&&v!==""?' t="str"':""}><f>${esc(String(o.f).replace(/^=/,""))}</f>${isN?`<v>${v}</v>`:(v!=null&&v!==""?`<v>${esc(String(v))}</v>`:"")}</c>`; }
+          else if(v==null||v===""||(typeof v==="number"&&!isFinite(v))) cx+=`<c r="${R}" s="${s}"/>`;
           else if(typeof v==="number") cx+=`<c r="${R}" s="${s}"><v>${v}</v></c>`;
           else if(o.f) cx+=`<c r="${R}" s="${s}"><f>${esc(o.f)}</f></c>`;
           else cx+=`<c r="${R}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${esc(v)}</t></is></c>`; });
@@ -1446,7 +1490,7 @@ const XL = (() => {
       const q=n=>esc("'"+n.replace(/'/g,"''")+"'"); const defs=sheets.map((s,i)=>(s.printTitles!=null||s.printCols!=null)?`<definedName name="_xlnm.Print_Titles" localSheetId="${i}">${[s.printCols!=null?`${q(s.name)}!$${colName(s.printCols[0])}:$${colName(s.printCols[1])}`:"",s.printTitles!=null?`${q(s.name)}!$${s.printTitles[0]+1}:$${s.printTitles[1]+1}`:""].filter(Boolean).join(",")}</definedName>`:"").join("")+ sheets.map((s,i)=>s.printArea?`<definedName name="_xlnm.Print_Area" localSheetId="${i}">${q(s.name)}!${s.printArea}</definedName>`:"").join("")
         + sheets.map((s,i)=>s.filter?`<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">${q(s.name)}!${s.filter.replace(/([A-Z]+)(\d+)/g,"$$$1$$$2")}</definedName>`:"").join("");
       z.file("xl/workbook.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${sheets.map((s,i)=>`<sheet name="${esc(s.name)}" sheetId="${i+1}"${s.hidden?' state="hidden"':""} r:id="rId${i+1}"/>`).join("")}</sheets>${defs?`<definedNames>${defs}</definedNames>`:""}</workbook>`);
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${sheets.map((s,i)=>`<sheet name="${esc(s.name)}" sheetId="${i+1}"${s.hidden?' state="hidden"':""} r:id="rId${i+1}"/>`).join("")}</sheets>${defs?`<definedNames>${defs}</definedNames>`:""}<calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`);
       z.file("xl/_rels/workbook.xml.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`);
       sheets.forEach((s,i)=>z.file(`xl/worksheets/sheet${i+1}.xml`,sheetXml(s)));
@@ -1509,7 +1553,7 @@ const XL = (() => {
     const numC=(f,vals,fmt)=>`<c:numRef><c:f>${esc(f)}</c:f><c:numCache><c:formatCode>${esc(fmt||"General")}</c:formatCode><c:ptCount val="${vals.length}"/>${vals.map((v,i)=>v==null||!isFinite(v)?"":`<c:pt idx="${i}"><c:v>${v}</c:v></c:pt>`).join("")}</c:numCache></c:numRef>`;
     let idx=0;
     const ser=(sr,kind)=>{ const i=idx++;
-      const sp = kind==="bar" ? `<c:spPr><a:solidFill><a:srgbClr val="${sr.color}"/></a:solidFill><a:ln><a:noFill/></a:ln></c:spPr><c:invertIfNegative val="0"/>`
+      const sp = kind==="bar" ? (sr.patt ? `<c:spPr><a:pattFill prst="${sr.patt}"><a:fgClr><a:srgbClr val="${sr.color}"/></a:fgClr><a:bgClr><a:srgbClr val="${sr.bg||"FFFFFF"}"/></a:bgClr></a:pattFill><a:ln w="9525"><a:solidFill><a:srgbClr val="${sr.color}"/></a:solidFill></a:ln></c:spPr><c:invertIfNegative val="0"/>` : `<c:spPr><a:solidFill><a:srgbClr val="${sr.color}"/></a:solidFill><a:ln><a:noFill/></a:ln></c:spPr><c:invertIfNegative val="0"/>`)
         : sr.noLine ? `<c:spPr><a:ln w="28575"><a:noFill/></a:ln></c:spPr><c:marker><c:symbol val="dash"/><c:size val="${sr.msize||9}"/><c:spPr><a:solidFill><a:srgbClr val="${sr.color}"/></a:solidFill><a:ln w="9525"><a:solidFill><a:srgbClr val="${sr.color}"/></a:solidFill></a:ln></c:spPr></c:marker>`
         : `<c:spPr><a:ln w="${sr.w||28575}" cap="rnd"><a:solidFill><a:srgbClr val="${sr.color}"/></a:solidFill>${sr.dash?'<a:prstDash val="dash"/>':""}<a:round/></a:ln></c:spPr><c:marker><c:symbol val="none"/></c:marker>`;
       const dl = sr.labels ? `<c:dLbls><c:numFmt formatCode="${esc(sr.labelFmt||"General")}" sourceLinked="0"/><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>${tx(800,"334155",1)}<c:dLblPos val="outEnd"/><c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls>` : "";
@@ -1521,7 +1565,7 @@ const XL = (() => {
     const axLn=`<c:spPr><a:ln w="9525"><a:solidFill><a:srgbClr val="CBD5E1"/></a:solidFill></a:ln></c:spPr>`;
     const catAx=`<c:catAx><c:axId val="500"/><c:scaling><c:orientation val="${o.reverse?"maxMin":"minMax"}"/></c:scaling><c:delete val="0"/><c:axPos val="${horiz?"l":"b"}"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/>${axLn}${tx(800,"475569")}<c:crossAx val="501"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/>${o.skip?`<c:tickLblSkip val="${o.skip}"/>`:""}<c:noMultiLvlLbl val="0"/></c:catAx>`;
     const valAx=`<c:valAx><c:axId val="501"/><c:scaling><c:orientation val="minMax"/>${o.max!=null?`<c:max val="${o.max}"/>`:""}<c:min val="0"/></c:scaling><c:delete val="0"/><c:axPos val="${horiz?"b":"l"}"/><c:majorGridlines><c:spPr><a:ln w="6350"><a:solidFill><a:srgbClr val="E2E8F0"/></a:solidFill></a:ln></c:spPr></c:majorGridlines><c:numFmt formatCode="${esc(o.axFmt||"#,##0")}" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:spPr><a:ln><a:noFill/></a:ln></c:spPr>${tx(800,"64748B")}<c:crossAx val="500"/><c:crosses val="${o.reverse?"max":"autoZero"}"/><c:crossBetween val="between"/>${o.major?`<c:majorUnit val="${o.major}"/>`:""}</c:valAx>`;
-    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><c:roundedCorners val="0"/><c:chart>${o.title?`<c:title><c:tx><c:rich><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="1200" b="1"/></a:pPr><a:r><a:rPr lang="en-US" sz="1200" b="1"><a:solidFill><a:srgbClr val="0F172A"/></a:solidFill><a:latin typeface="Calibri"/></a:rPr><a:t>${esc(o.title)}</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/></c:title><c:autoTitleDeleted val="0"/>`:'<c:autoTitleDeleted val="1"/>'}<c:plotArea><c:layout/>${groups}${catAx}${valAx}<c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr></c:plotArea>${o.legend===false?"":`<c:legend><c:legendPos val="t"/><c:overlay val="0"/>${tx(900,"334155")}</c:legend>`}<c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart><c:spPr><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:ln w="9525"><a:solidFill><a:srgbClr val="E2E8F0"/></a:solidFill></a:ln></c:spPr><c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr><a:latin typeface="Calibri"/></a:defRPr></a:pPr><a:endParaRPr lang="en-US"/></a:p></c:txPr></c:chartSpace>`;
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><c:roundedCorners val="0"/><c:chart>${o.title?`<c:title><c:tx><c:rich><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="1200" b="1"/></a:pPr><a:r><a:rPr lang="en-US" sz="1200" b="1"><a:solidFill><a:srgbClr val="0F172A"/></a:solidFill><a:latin typeface="Calibri"/></a:rPr><a:t>${esc(o.title)}</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/></c:title><c:autoTitleDeleted val="0"/>`:'<c:autoTitleDeleted val="1"/>'}<c:plotArea><c:layout/>${groups}${catAx}${valAx}<c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr></c:plotArea>${o.legend===false?"":`<c:legend><c:legendPos val="${o.legendPos||"t"}"/><c:overlay val="0"/>${tx(900,"334155")}</c:legend>`}<c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart><c:spPr><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:ln w="9525"><a:solidFill><a:srgbClr val="E2E8F0"/></a:solidFill></a:ln></c:spPr><c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr><a:latin typeface="Calibri"/></a:defRPr></a:pPr><a:endParaRPr lang="en-US"/></a:p></c:txPr></c:chartSpace>`;
   }
   return { book, kit, colName, ref, chart };
 })();
@@ -1623,12 +1667,16 @@ async function loadConfig(){
 }
 let profUnsub=null, netTimer=null;
 /* data types people can be allowed to upload. Add new ones here (e.g. forging) and they appear as tick boxes. */
-const MODULES=[{ key:"hard", name:"Hard Section Production Value", note:"Daily target vs achieved, 8 lines" }];
+const MODULES=[{ key:"hard", name:"Hard Section Production Value", note:"Daily target vs achieved, 8 lines" },{ key:"blank", name:"Blank Report", note:"Monthly Plan Master + daily Vendor Blank Report" }];
 const ROLE_LABEL={ admin:"Admin", editor:"Can upload", viewer:"View only", disabled:"Disabled" };
 const canUp = k => { const p=S.profile||{}; return p.role==="admin" || (p.role==="editor" && !!(p.perms||{})[k]); };
+/* pages only some people may see: admin always; uploaders of that type; others only if ticked in Setup */
+const SEE=[{ key:"blank", name:"Blank Report" }];
+const canSee = k => { const p=S.profile||{}; if(p.role==="disabled"||!p.role) return false; return p.role==="admin" || canUp(k) || !!(p.see||{})[k]; };
 function applyRole(){
   const r=(S.profile&&S.profile.role)||"viewer"; document.body.dataset.role=r;
   document.body.dataset.canup = MODULES.some(m=>canUp(m.key)) ? "1" : "0";
+  SEE.forEach(x=>document.body.classList.toggle("no-"+x.key, !canSee(x.key)));
   const nm = S.profile ? (S.profile.name||loginLabel(auth.currentUser&&auth.currentUser.email)||"") : "";
   const ini = (nm.trim()[0]||"?").toUpperCase();
   $("avatarBtn").textContent=ini; $("acctAv").textContent=ini; $("avatarBtn").title=nm?`${nm} (${r})`:"Account";
@@ -1746,9 +1794,11 @@ function renderUsers(){
     const sel = `<select data-uid="${esc(u.uid)}" data-kind="role" style="width:150px;height:32px;padding:4px 8px" ${u.uid===me?"disabled title=\"You can't change your own access\"":""}>${["admin","editor","viewer","disabled"].map(r=>`<option value="${r}" ${u.role===r?"selected":""}>${ROLE_LABEL[r]}</option>`).join("")}</select>`;
     const perms = u.role==="admin" ? `<span class="note">Everything</span>` : u.role!=="editor" ? `<span class="note">–</span>`
       : `<div class="permcell perms">${MODULES.map(m=>`<label title="${esc(m.note)}"><input type="checkbox" data-uid="${esc(u.uid)}" data-kind="perm" data-k="${m.key}" ${(u.perms||{})[m.key]?"checked":""}>${esc(m.name)}</label>`).join("")}</div>${MODULES.some(m=>(u.perms||{})[m.key])?"":'<div class="note" style="color:var(--warn)">Nothing ticked: can only view</div>'}`;
+    const see = u.role==="admin" ? `<span class="note">Everything</span>` : u.role==="disabled" ? `<span class="note">–</span>`
+      : `<div class="permcell perms">${SEE.map(x=>{ const up=u.role==="editor"&&!!(u.perms||{})[x.key]; return `<label title="${up?"Can upload it, so can see it":""}"><input type="checkbox" data-uid="${esc(u.uid)}" data-kind="see" data-k="${x.key}" ${up||(u.see||{})[x.key]?"checked":""} ${up?"disabled":""}>${esc(x.name)}</label>`; }).join("")}</div>`;
     const p=S.presence[u.uid], sn=seenTxt(p);
     const seen = S.presenceOk===false ? '<span class="note">–</span>' : `<span style="color:${sn.c};font-weight:${sn.ago<10*60e3?600:500}">${sn.ago<10*60e3?'<i class="seen-dot"></i>':""}${esc(sn.t)}</span>${p&&p.device?`<div class="note">${esc(p.device)}</div>`:""}`;
-    return `<tr><td><b>${esc(u.name||"")}</b>${u.uid===me?' <span class="pill">you</span>':""}</td><td>${esc(u.login||loginLabel(u.email))}</td><td>${sel}</td><td>${perms}</td><td>${seen}</td></tr>`; }).join("") || `<tr><td colspan="5" class="empty">No users yet.</td></tr>`;
+    return `<tr><td><b>${esc(u.name||"")}</b>${u.uid===me?' <span class="pill">you</span>':""}</td><td>${esc(u.login||loginLabel(u.email))}</td><td>${sel}</td><td>${perms}</td><td>${see}</td><td>${seen}</td></tr>`; }).join("") || `<tr><td colspan="6" class="empty">No users yet.</td></tr>`;
   const sum=$("seenSum"); if(sum){ if(S.presenceOk===false){ sum.innerHTML='<span style="color:var(--warn)">Last seen needs the updated Firebase security rules.</span>'; }
     else { const act=S.users.filter(u=>u.role!=="disabled"); const ago=u=>seenTxt(S.presence[u.uid]).ago; const now=act.filter(u=>ago(u)<10*60e3).length, d1=act.filter(u=>ago(u)<864e5).length, d7=act.filter(u=>ago(u)<7*864e5).length, never=act.filter(u=>ago(u)===Infinity).length;
       sum.innerHTML=`<b>${now}</b> active now · <b>${d1}</b> in the last 24 hours · <b>${d7}</b> this week${never?` · <b>${never}</b> never opened`:""} <span class="note">(of ${act.length} people with access)</span>`; } }
@@ -1758,10 +1808,12 @@ function renderNewUserPerms(){
   if(!$("nuPerms").children.length) $("nuPerms").innerHTML = MODULES.map(m=>`<label title="${esc(m.note)}"><input type="checkbox" data-k="${m.key}" checked>${esc(m.name)}</label>`).join("");
 }
 $("nuRole").addEventListener("change", renderNewUserPerms); renderNewUserPerms();
+$("nuSee").innerHTML = SEE.map(x=>`<label><input type="checkbox" data-k="${x.key}">${esc(x.name)}</label>`).join("");
 $("userRows").addEventListener("change", async ev => { const t=ev.target, uid=t.dataset.uid; if(!uid) return;
   try{
     if(t.dataset.kind==="role"){ await updateDoc(doc(db,"users",uid),{ role: t.value }); toast("Access updated"); }
     else if(t.dataset.kind==="perm"){ await updateDoc(doc(db,"users",uid),{ ["perms."+t.dataset.k]: t.checked }); toast(t.checked?"Upload allowed":"Upload removed"); }
+    else if(t.dataset.kind==="see"){ await updateDoc(doc(db,"users",uid),{ ["see."+t.dataset.k]: t.checked }); toast(t.checked?"Can now see it":"Hidden from this person"); }
   }catch(e){ toast(authMsg(e)); renderUsers(); } });
 $("nuAdd").onclick = async () => {
   const name=$("nuName").value.trim(), login=$("nuLogin").value.trim(), pw=$("nuPass").value, role=$("nuRole").value;
@@ -1774,7 +1826,8 @@ $("nuAdd").onclick = async () => {
     const cred = await createUserWithEmailAndPassword(sa, toEmail(login), pw);
     await signOut(sa);
     const perms={}; if(role==="editor") $("nuPerms").querySelectorAll("input[data-k]").forEach(c=>{ perms[c.dataset.k]=c.checked; });
-    await setDoc(doc(db,"users",cred.user.uid),{ name, login, email:toEmail(login), role, perms, createdAt:Date.now() });
+    const see={}; $("nuSee").querySelectorAll("input[data-k]").forEach(c=>{ see[c.dataset.k]=c.checked; });
+    await setDoc(doc(db,"users",cred.user.uid),{ name, login, email:toEmail(login), role, perms, see, createdAt:Date.now() });
     $("nuMsg").textContent=`Added ${name}. They sign in with “${login}” and the password you set.`; $("nuName").value=$("nuLogin").value=$("nuPass").value="";
   }catch(e){ $("nuMsg").textContent=authMsg(e); }
   if(sec) try{ await deleteApp(sec); }catch(e){}
@@ -1787,9 +1840,9 @@ $("pwBtn").onclick = async () => {
 };
 
 /* ---------- routing ---------- */
-const VIEWS=["dash","report","daily","upload","setup"];
+const VIEWS=["dash","report","blank","daily","upload","setup"];
 let lastView="";
-function route(){ const h=(location.hash||"").slice(1); let v=VIEWS.includes(h)?h:"dash"; if((document.body.dataset.role==="viewer" || document.body.dataset.canup==="0") && (v==="upload"||v==="entry")) v="report";
+function route(){ const h=(location.hash||"").slice(1); let v=VIEWS.includes(h)?h:"dash"; if(v==="blank" && !canSee("blank")) v="dash"; if((document.body.dataset.role==="viewer" || document.body.dataset.canup==="0") && (v==="upload"||v==="entry")) v="report";
   const changed = lastView && lastView!==v;
   VIEWS.forEach(x=>{ const el=$("v-"+x); el.classList.toggle("on",x===v); if(x!==v) el.classList.remove("v-in-r","v-in-l"); });
   if(changed){ const el=$("v-"+v), dir=VIEWS.indexOf(v)>VIEWS.indexOf(lastView)?"v-in-r":"v-in-l"; el.classList.remove("v-in-r","v-in-l"); void el.offsetWidth; el.classList.add(dir);
@@ -1798,7 +1851,7 @@ function route(){ const h=(location.hash||"").slice(1); let v=VIEWS.includes(h)?
   document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
   if (v==="dash" && lastView!=="dash") DB.anim=true;
   lastView=v;
-  if (v==="report") renderReport(); if (v==="daily") renderDaily(); if (v==="dash") renderDash(); }
+  if (v==="report") renderReport(); if (v==="daily") renderDaily(); if (v==="dash") renderDash(); if (v==="blank") renderBlank(); }
 window.addEventListener("hashchange", route);
 const sideOpen=(on)=>{ document.body.classList.toggle("nav-open",on); $("menuBtn").setAttribute("aria-expanded",on?"true":"false"); };
 $("menuBtn").addEventListener("click",()=>sideOpen(!document.body.classList.contains("nav-open")));
@@ -3052,14 +3105,18 @@ async function readFiles(files){
         const wb=await TVA.read(buf);
         for(let i=0;i<wb.sheets.length && !lineSheet;i++){ const p=TVA.parse(await wb.grid(i), file.name, wb.sheets[i].name); if(p && p.parts.length) lineSheet=true; }
         { for(let i=0;i<wb.sheets.length;i++){ const sh=wb.sheets[i]; if(sh.hidden || /^\s*best/i.test(sh.name)) continue;
-          const d=DTA.parse(await wb.grid(i), sh.name); if(d && d.sections.length){ dFound.push({file:file.name,p:d}); got=true; } } }
+          const g=await wb.grid(i);
+          const bp=BLK.parsePlan(g,file.name); if(bp){ BLK.pend.plan=bp; got=true; continue; }
+          const bd=BLK.parseDay(g,sh.name,file.name); if(bd){ BLK.pend.days=BLK.pend.days.filter(x=>x.date!==bd.date); BLK.pend.days.push(bd); got=true; continue; }
+          const d=DTA.parse(g, sh.name); if(d && d.sections.length){ dFound.push({file:file.name,p:d}); got=true; } } }
       }
       if(!got) ignored.push(file.name);
       names.push(file.name);
     }catch(err){ toast("Couldn't read "+file.name+": "+(err.message||err)); }
   }
   if(dFound.length){ dFound.forEach(it=>{ D2.items=D2.items.filter(x=>x.p.month!==it.p.month); D2.items.push(it); }); renderDta(); }
-  if(ignored.length) toast(lineSheet ? "Line Target vs Achievement sheets are no longer used. Upload the Hard Section Production Value workbook." : "Not a Hard Section Production Value workbook: "+ignored.join(", "));
+  if(BLK.pend.plan || BLK.pend.days.length) BLK.renderPending();
+  if(ignored.length) toast(lineSheet ? "Line Target vs Achievement sheets are no longer used. Upload the Hard Section Production Value workbook." : "Not a file this app reads: "+ignored.join(", "));
   if(generic){
     if(typeof XLSX==="undefined"){ toast("Excel reader didn't load. Check your internet and reload."); }
     else {
@@ -3183,6 +3240,7 @@ setConn("Connecting…", false);
   function pages(){ return [
     {g:"Pages",t:"Dashboard",s:"Month overview, today on the floor, lines",ic:"▦",k:"dashboard home overview",run:()=>goView("dash")},
     {g:"Pages",t:"Report",s:"Target vs achievement for any period",ic:"📈",k:"report period range summary",run:()=>goView("report")},
+    canSee("blank")&&{g:"Pages",t:"Blank Report",s:"Family-wise plan vs opening WIP + blank received",ic:"▤",k:"blank report family wise plan wip vendor received coverage",run:()=>goView("blank")},
     {g:"Pages",t:"Total (all lines)",s:"All lines combined, with the Excel report",ic:"Σ",k:"total all lines combined daily t a ta excel export report",run:()=>{ close(); DB.month=DB.month||dMonths()[0]; openLine("total"); }},
     canUp()&&{g:"Pages",t:"Upload",s:"Upload the Hard Section workbook",ic:"⬆",k:"upload workbook excel import file",run:()=>goView("upload")},
     {g:"Pages",t:isAdmin()?"Setup":"My account",s:isAdmin()?"Users, roles and settings":"Your name and password",ic:"⚙",k:isAdmin()?"setup settings users admin password account":"my account password profile settings",run:()=>goView("setup")},
@@ -3236,6 +3294,251 @@ setConn("Connecting…", false);
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){ if(!signed) return; e.preventDefault(); M.classList.contains("on")?close():open(); }
     else if(e.key==="/"&&!M.classList.contains("on")&&signed&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||"")){ e.preventDefault(); open(); } });
 })();
+/* ---------- Blank Report: Plan Master (monthly) + Vendor Blank Report (daily) ---------- */
+const BLK = (() => {
+  const FAMS = ["AXLE","LONG SHAFT","SHAFT","GEAR","RING","ANNULUS","STUBB","BULL GEAR"];
+  const FNAME = { "AXLE":"Axle","LONG SHAFT":"Long Shaft","SHAFT":"Shaft","GEAR":"Gear","RING":"Ring","ANNULUS":"Annulus","STUBB":"Stubb","BULL GEAR":"Bull Gear" };
+  const MON = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+  const T = v => String(v==null?"":v).replace(/\s+/g," ").trim().toUpperCase();
+  const key = v => { if(v==null) return ""; if(typeof v==="number") return Number.isInteger(v)?String(v):String(v); return String(v).replace(/\s+/g,"").toUpperCase().replace(/\.0+$/,""); };
+  const num = v => { if(v==null||v==="") return 0; if(typeof v==="number") return isFinite(v)?v:0; const n=parseFloat(String(v).replace(/[,₹\s]/g,"")); return isNaN(n)?0:n; };
+  const famOf = line => { const t=T(line).replace(/\s*LINE$/,"");
+    if(t==="AXLE") return "AXLE"; if(t==="LONG SHAFT") return "LONG SHAFT"; if(t==="SHAFT") return "SHAFT"; if(t==="GEAR") return "GEAR";
+    if(t==="RING"||t==="RING GEAR") return "RING"; if(t==="ANNULUS") return "ANNULUS"; if(t==="STUBB"||t==="STUB") return "STUBB"; if(t==="BULL GEAR"||t==="BULL") return "BULL GEAR"; return null; };
+  const st = { plans:{}, days:{}, plansLoaded:false, daysLoaded:{}, pend:{plan:null, days:[]}, month:"", date:"" };
+  const cv = (g,r,c) => ((g[r]||[])[c]||{}).v;
+
+  /* Monthly Plan Master: header row has LINE, MS NO. and MONTH TARGET */
+  function parsePlan(g, fileName){
+    let h=0; const cols={};
+    for(let r=1;r<=10 && !h;r++){ const row=g[r]||[]; const has=t=>row.some(c=>c && T(c.v).startsWith(t));
+      if(has("MS NO") && has("MONTH TARGET") && row.some(c=>c && T(c.v)==="LINE")) h=r; }
+    if(!h) return null;
+    (g[h]||[]).forEach((c,ci)=>{ if(!c) return; const t=T(c.v);
+      if(t==="LINE") cols.line=ci; else if(t==="CUSTOMER") cols.cust=ci; else if(t.startsWith("ITEM NAME")) cols.name=ci; else if(t.includes("PART NO")) cols.part=ci;
+      else if(t.startsWith("MS NO")) cols.ms=ci; else if(t.startsWith("MONTH TARGET")) cols.plan=ci; else if(t==="RATE") cols.rate=ci;
+      else if(t.startsWith("ACTUAL WIP")) cols.act=ci; else if(t.startsWith("OPENING WIP")) cols.open=ci; });
+    if(cols.ms==null||cols.plan==null||cols.line==null) return null;
+    const parts=[], badFam={}; let maxR=0; g.forEach((_,r)=>{ if(r>maxR) maxR=r; });
+    for(let r=h+1;r<=maxR;r++){
+      const ms=key(cv(g,r,cols.ms)); if(!ms) continue;
+      const line=cv(g,r,cols.line), f=famOf(line);
+      if(!f){ const k=T(line)||"(blank)"; badFam[k]=(badFam[k]||0)+1; continue; }
+      const plan=num(cv(g,r,cols.plan));
+      let wip=0;
+      if(cols.act!=null){ const a=cv(g,r,cols.act); wip = (a==null||a==="") ? 0 : Math.min(plan, num(a)); }
+      else if(cols.open!=null) wip = Math.min(plan, num(cv(g,r,cols.open)));
+      parts.push({ m:ms, f, n:String(cv(g,r,cols.name)||"").trim(), c:String(cv(g,r,cols.cust)||"").trim(), p:plan, w:Math.max(0,wip), r:cols.rate!=null?num(cv(g,r,cols.rate)):0 });
+    }
+    if(!parts.length) return null;
+    let month=""; const mm=String(fileName||"").match(/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s_\-.]*(20\d\d)/i);
+    if(mm) month=mm[2]+"-"+String(MON.indexOf(mm[1].toUpperCase())+1).padStart(2,"0");
+    if(!month){ const n=new Date(); month=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0"); }
+    return { month, file:fileName, parts, badFam };
+  }
+
+  /* Vendor Blank Report: one sheet per day named dd.mm.yyyy, blocks with S.NO. | MS NO. | QTY. */
+  function parseDay(g, sheetName, fileName){
+    const dm=String(sheetName||"").trim().match(/^(\d{1,2})[.\-\/](\d{1,2})[.\-\/](\d{4})$/); if(!dm) return null;
+    let isBlank=false; for(let r=1;r<=8 && !isBlank;r++) if((g[r]||[]).some(c=>c && T(c.v).includes("BLANK REPORT"))) isBlank=true;
+    if(!isBlank) return null;
+    const date=`${dm[3]}-${dm[2].padStart(2,"0")}-${dm[1].padStart(2,"0")}`, q={}; let rows=0, maxR=0; g.forEach((_,r)=>{ if(r>maxR) maxR=r; });
+    for(let r=1;r<=maxR;r++){ const row=g[r]||[];
+      row.forEach((c,ci)=>{ if(!c || T(c.v)!=="S.NO.") return; if(!/^MS\.?\s*N?O\.?$/.test(T(cv(g,r,ci+1)))) return;
+        let qc=null; for(let k=ci+1;k<=ci+5;k++){ const t=T(cv(g,r,k)); if(t==="QTY."||t==="QTY") { qc=k; break; } } if(qc==null) return;
+        for(let rr=r+1; rr<=maxR && rr<=r+250; rr++){ const lead=T(cv(g,rr,ci)); if(lead.startsWith("TOTAL")||lead==="S.NO."||lead.startsWith("GRAND")) break;
+          const ms=key(cv(g,rr,ci+1)), qty=num(cv(g,rr,qc)); if(ms && qty){ q[ms]=(q[ms]||0)+qty; rows++; } } }); }
+    return { date, month:date.slice(0,7), q, rows, file:fileName, sheet:sheetName };
+  }
+
+  /* ---- upload preview / import ---- */
+  function renderPending(){
+    const P=st.pend, box=$("bkBox"); box.style.display=(P.plan||P.days.length)?"":"none"; if(box.style.display) return;
+    if(P.plan){ const tot={}; P.plan.parts.forEach(x=>{ const t=tot[x.f]||(tot[x.f]={n:0,p:0,w:0}); t.n++; t.p+=x.p; t.w+=x.w; });
+      const all=Object.values(tot).reduce((a,t)=>({n:a.n+t.n,p:a.p+t.p,w:a.w+t.w}),{n:0,p:0,w:0});
+      const bad=Object.entries(P.plan.badFam||{});
+      $("bkUpPlan").innerHTML=`<p style="margin:0 0 6px"><b>Monthly Plan Master</b> · ${esc(P.plan.file)}</p>
+        <div class="row" style="align-items:center;gap:10px;margin-bottom:6px"><label style="margin:0">Plan month</label><input type="month" id="bkPlanMonth" value="${P.plan.month}" style="max-width:180px"></div>
+        <div class="twrap"><table class="bk-sum"><thead><tr><th>Family</th><th>Parts</th><th>Plan qty</th><th>Opening WIP</th></tr></thead><tbody>
+        ${FAMS.map(f=>tot[f]?`<tr><td>${FNAME[f]}</td><td>${tot[f].n}</td><td>${fmtN(tot[f].p)}</td><td>${fmtN(tot[f].w)}</td></tr>`:"").join("")}
+        <tr><td><b>Total</b></td><td><b>${all.n}</b></td><td><b>${fmtN(all.p)}</b></td><td><b>${fmtN(all.w)}</b></td></tr></tbody></table></div>
+        <p class="note">Family comes from the LINE column. Opening WIP = smaller of plan and "Actual WIP as per PPC".${bad.length?` <b style="color:var(--bad)">Skipped rows with an unknown LINE: ${bad.map(([k,n])=>esc(k)+" ("+n+")").join(", ")}.</b>`:""}</p>`;
+    } else $("bkUpPlan").innerHTML="";
+    if(P.days.length){ const ds=P.days.slice().sort((a,b)=>a.date<b.date?-1:1);
+      $("bkUpDays").innerHTML=`<p style="margin:10px 0 6px"><b>Vendor Blank Report</b> · ${ds.length} day${ds.length>1?"s":""}</p>
+        <div class="twrap"><table class="bk-sum"><thead><tr><th>Date</th><th>Parts</th><th>Blanks received</th></tr></thead><tbody>
+        ${ds.map(d=>`<tr><td>${fmtD(d.date)}</td><td>${Object.keys(d.q).length}</td><td>${fmtN(Object.values(d.q).reduce((a,b)=>a+b,0))}</td></tr>`).join("")}</tbody></table></div>
+        <p class="note">Every block (S.NO. · MS NO. · QTY.) on each day's sheet is read. Uploading a day again replaces it.</p>`;
+    } else $("bkUpDays").innerHTML="";
+    $("bkMsg").textContent="";
+  }
+  async function doImport(){
+    if(!canUp("blank")){ toast("You don't have permission to upload Blank Report data. Ask your admin."); return; }
+    const P=st.pend, ops=[], now=Date.now(), by=(S.profile&&S.profile.name)||"";
+    if(P.plan){ const m=($("bkPlanMonth")||{}).value||P.plan.month; P.plan.month=m;
+      ops.push({col:"modules/blank/plans",id:m,data:{month:m,file:P.plan.file,parts:P.plan.parts,updatedAt:now,by}}); }
+    P.days.forEach(d=>ops.push({col:"modules/blank/days",id:d.date,data:{date:d.date,month:d.month,q:d.q,file:d.file,sheet:d.sheet,updatedAt:now,by}}));
+    if(!ops.length) return;
+    $("bkImport").disabled=true; $("bkMsg").textContent="Saving…";
+    try{ const r=await bulk(ops);
+      if(r.failed){ $("bkMsg").textContent=`${r.failed} failed. Try again.`; }
+      else {
+        const months=new Set(); if(P.plan){ st.plans[P.plan.month]=ops[0].data; months.add(P.plan.month); }
+        P.days.forEach(d=>{ (st.days[d.month]=st.days[d.month]||{})[d.date]=Object.assign({},d); months.add(d.month); });
+        const lastDay=P.days.map(d=>d.date).sort().pop();
+        st.month=lastDay?lastDay.slice(0,7):(P.plan?P.plan.month:st.month); st.date=lastDay||"";
+        st.pend={plan:null,days:[]}; renderPending(); toast("Blank Report data imported"); location.hash="blank"; renderBlank();
+      }
+    }catch(err){ toast("Import stopped: "+authMsg(err)); $("bkMsg").textContent=""; }
+    $("bkImport").disabled=false;
+  }
+
+  /* ---- loading ---- */
+  async function loadPlans(){
+    if(st.plansLoaded) return; const s=await getDocs(collection(db,"modules/blank/plans"));
+    s.docs.forEach(d=>{ const x=d.data(); st.plans[x.month||d.id]=x; }); st.plansLoaded=true;
+  }
+  async function loadDays(m){
+    if(st.daysLoaded[m]) return; const s=await getDocs(query(collection(db,"modules/blank/days"),where("month","==",m)));
+    const o=st.days[m]=st.days[m]||{}; s.docs.forEach(d=>{ const x=d.data(); o[x.date||d.id]=x; }); st.daysLoaded[m]=true;
+  }
+
+  /* ---- the calculation (same rules as the Excel report) ---- */
+  function calc(m, date){
+    const plan=st.plans[m]; if(!plan) return null;
+    const P={}; plan.parts.forEach(x=>{ P[x.m]=x; });
+    const F={}; FAMS.forEach(f=>F[f]={f,plan:0,wip:0,wipV:0,td:0,tdV:0,mtd:0,mtdV:0,rawTd:0,rawMtd:0});
+    plan.parts.forEach(x=>{ const r=F[x.f]; r.plan+=x.p; r.wip+=x.w; r.wipV+=x.w*x.r/1e5; });
+    const days=Object.values(st.days[m]||{}).filter(d=>d.date<=date).sort((a,b)=>a.date<b.date?-1:1);
+    const cum={}, unknown={}; let rawTd=0, rawMtd=0;
+    days.forEach(d=>{ Object.entries(d.q||{}).forEach(([ms,q])=>{ rawMtd+=q; if(d.date===date) rawTd+=q;
+      const x=P[ms]; if(!x){ unknown[ms]=(unknown[ms]||0)+q; return; }
+      const need=Math.max(0,x.p-x.w), b=Math.min(cum[ms]||0,need); cum[ms]=(cum[ms]||0)+q; const a=Math.min(cum[ms],need);
+      if(d.date===date){ F[x.f].td+=a-b; F[x.f].tdV+=(a-b)*x.r/1e5; } }); });
+    Object.entries(cum).forEach(([ms,c])=>{ const x=P[ms], u=Math.min(c,Math.max(0,x.p-x.w)); F[x.f].mtd+=u; F[x.f].mtdV+=u*x.r/1e5; });
+    const rows=FAMS.map(f=>{ const r=F[f]; r.avail=r.plan>0?Math.min(r.plan,r.wip+r.mtd):r.wip+r.mtd; r.rec=r.plan>0?Math.min(1,r.mtd/r.plan):null; r.cov=r.plan>0?Math.min(1,r.avail/r.plan):null; r.bal=Math.max(0,r.plan-r.avail); return r; });
+    const t={f:"TOTAL"}; ["plan","wip","wipV","td","tdV","mtd","mtdV","avail","bal"].forEach(k=>t[k]=rows.reduce((a,r)=>a+r[k],0));
+    t.rec=t.plan>0?Math.min(1,t.mtd/t.plan):null; t.cov=t.plan>0?Math.min(1,t.avail/t.plan):null;
+    return { rows, tot:t, rawTd, rawMtd, unknown, hasDay:days.some(d=>d.date===date), nDays:days.length, plan };
+  }
+
+  /* ---- page ---- */
+  const fmtN = v => Math.round(v||0).toLocaleString("en-IN");
+  const fmtL = v => (v||0).toFixed(1);
+  const fmtD = iso => iso ? iso.slice(8,10)+"."+iso.slice(5,7)+"."+iso.slice(0,4) : "";
+  const pcB = v => v==null?"–":`<span class="pcb ${v>=1?"ok":v>=0.6?"mid":"bad"}">${Math.round(v*100)}%</span>`;
+  async function render(){
+    if(!$("v-blank").classList.contains("on")) return;
+    const emp=(msg)=>{ $("bkBody").style.display="none"; $("bkEmpty").style.display=""; $("bkEmptyMsg").innerHTML=msg; };
+    try{ await loadPlans(); }catch(err){ emp("Couldn't load: "+esc(authMsg(err))); return; }
+    const months=[...new Set([...Object.keys(st.plans),...Object.keys(st.days)])].sort().reverse();
+    if(!months.length){ $("bkMonth").innerHTML=""; $("bkDate").innerHTML=""; $("bkInfo").textContent="";
+      emp(canUp("blank")?`No Blank Report data yet. On the <a href="#upload">Upload</a> page, upload the <b>Monthly Plan Master</b> once a month and the <b>Vendor Blank Report</b> each day.`:"No Blank Report data has been uploaded yet."); return; }
+    if(!months.includes(st.month)) st.month=months[0];
+    $("bkMonth").innerHTML=months.map(m=>`<option value="${m}"${m===st.month?" selected":""}>${monthName(m)}</option>`).join("");
+    try{ await loadDays(st.month); }catch(err){ emp("Couldn't load: "+esc(authMsg(err))); return; }
+    const dates=Object.keys(st.days[st.month]||{}).sort().reverse();
+    if(!dates.includes(st.date)) st.date=dates[0]||"";
+    $("bkDate").innerHTML=dates.length?dates.map(d=>`<option value="${d}"${d===st.date?" selected":""}>${fmtD(d)}</option>`).join(""):`<option value="">No days uploaded</option>`;
+    const plan=st.plans[st.month];
+    if(!plan){ emp(`The <b>Monthly Plan Master</b> for ${monthName(st.month)} hasn't been uploaded yet, so plan and opening WIP are missing.`); $("bkInfo").textContent=""; return; }
+    const date=st.date||(st.month+"-01");
+    const R=calc(st.month,date);
+    $("bkEmpty").style.display="none"; $("bkBody").style.display="";
+    $("bkInfo").innerHTML=`Plan Master: ${esc(plan.file||"")} · ${plan.parts.length} parts${dates.length?` · Vendor Blank Report: ${dates.length} day${dates.length>1?"s":""} uploaded`:" · no Vendor Blank Report days yet"}`;
+    $("bkAsOf").textContent=st.date?"as on "+fmtD(st.date):"plan only";
+    const t=R.tot;
+    $("bkKpis").innerHTML=[
+      ["Plan "+monthName(st.month), fmtN(t.plan), `${plan.parts.filter(x=>x.p>0).length} parts with plan`],
+      ["Opening WIP", fmtN(t.wip), "₹"+fmtL(t.wipV)+" L"],
+      ["MTD blank received", fmtN(t.mtd), `today ${fmtN(t.td)} · ₹${fmtL(t.mtdV)} L`],
+      ["Total available", fmtN(t.avail), "WIP + MTD"],
+      ["Plan coverage", t.cov==null?"–":Math.round(t.cov*100)+"%", `blank received ${t.rec==null?"–":Math.round(t.rec*100)+"%"}`],
+      ["Balance to receive", fmtN(t.bal), "blanks still needed"]
+    ].map(([k,v,s2])=>`<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s2}</div></div>`).join("");
+    const tr=(r,i)=>`<tr><td>${i==null?"":i+1}</td><td class="fam">${i==null?"Grand Total":FNAME[r.f]}</td><td class="n">${fmtN(r.plan)}</td><td class="n">${fmtN(r.wip)}</td><td class="n">${fmtL(r.wipV)}</td><td class="n">${fmtN(r.td)}</td><td class="n">${fmtL(r.tdV)}</td><td class="n">${fmtN(r.mtd)}</td><td class="n">${fmtL(r.mtdV)}</td><td class="n">${fmtN(r.avail)}</td><td class="n">${pcB(r.rec)}</td><td class="n">${pcB(r.cov)}</td><td class="n">${fmtN(r.bal)}</td></tr>`;
+    $("bkRows").innerHTML=R.rows.map((r,i)=>tr(r,i)).join(""); $("bkFoot").innerHTML=tr(t,null);
+    const notC=R.rawMtd-t.mtd, unk=Object.keys(R.unknown);
+    $("bkNote").innerHTML=`Blanks count only up to what each part still needs (its plan − opening WIP).${notC>0.5?` <b>${fmtN(notC)}</b> of the ${fmtN(R.rawMtd)} blanks received this month are not counted (no plan, or the part is already covered).`:""}${st.date&&!R.hasDay?" No Vendor Blank Report for this date, so TD is 0.":""}${unk.length?` <b style="color:var(--bad)">${unk.length} MS No. in the Vendor Blank Report are not in the Plan Master: ${unk.slice(0,12).map(esc).join(", ")}${unk.length>12?"…":""}.</b>`:""}`;
+    $("bkChart").innerHTML=chartSvg(R.rows);
+  }
+  function chartSvg(rows){
+    const W=1200, H=470, L=46, Rr=14, top=58, base=330, n=rows.length, gw=(W-L-Rr)/n, bw=Math.min(26,(gw-22)/4);
+    const vals=rows.map(r=>[r.wip/1e5,r.avail/1e5,r.plan/1e5,r.mtd/1e5]);
+    let mx=Math.max(0.1,...vals.flat()); const stp=[0.1,0.2,0.25,0.5,1,2,5].find(s=>mx/s<=7)||Math.ceil(mx/6); mx=Math.ceil(mx/stp)*stp;
+    const y=v=>base-(base-top)*v/mx; let o="";
+    for(let v=0;v<=mx+1e-9;v+=stp){ const yy=y(v); o+=`<line x1="${L}" x2="${W-Rr}" y1="${yy}" y2="${yy}" stroke="currentColor" stroke-opacity=".12"/><text x="${L-6}" y="${yy+4}" text-anchor="end" font-size="11" fill="currentColor" fill-opacity=".6">${(+v.toFixed(2))}</text>`; }
+    const S=[{c:"#E36C09",n:"Opening WIP (Lakh)"},{c:"url(#bkHatch)",n:"Opening WIP + MTD (Lakh)",s:"#3E9B4F"},{c:"#2563EB",n:"Plan (Lakh)"},{c:"#FFFFFF",n:"Actual (Lakh)",s:"#475569"}];
+    rows.forEach((r,i)=>{ const gx=L+gw*i+(gw-bw*4-6)/2;
+      vals[i].forEach((v,k)=>{ const x=gx+k*(bw+2), yy=y(v), h=Math.max(0,base-yy);
+        o+=`<rect x="${x}" y="${yy}" width="${bw}" height="${h}" fill="${S[k].c}" ${S[k].s?`stroke="${S[k].s}" stroke-width="1"`:""} rx="2"><title>${FNAME[r.f]} · ${S[k].n}: ${v.toFixed(2)}</title></rect>`;
+        o+=`<text x="${x+bw/2}" y="${yy-5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">${v.toFixed(2)}</text>`; });
+      const cx=L+gw*i+gw/2, lines=[`${FNAME[r.f].toUpperCase()}`,`Opening WIP ${r.wip>0?fmtN(r.wip):"-"}`,`WIP+MTD ${fmtN(r.avail)}`,`Plan ${fmtN(r.plan)}`,`Act ${fmtN(r.mtd)}`];
+      o+=`<text x="${cx}" y="${base+18}" text-anchor="middle" font-size="12.5" font-weight="800" fill="currentColor">${r.cov==null?"-":Math.round(r.cov*100)+"%"}</text>`;
+      lines.forEach((t,k)=>{ o+=`<text x="${cx}" y="${base+35+k*15}" text-anchor="middle" font-size="${k===0?11.5:10.5}" font-weight="${k===0?700:400}" fill="currentColor" fill-opacity="${k===0?1:.75}">${esc(t)}</text>`; }); });
+    o+=`<line x1="${L}" x2="${W-Rr}" y1="${base}" y2="${base}" stroke="currentColor" stroke-opacity=".35"/>`;
+    const LW=[160,210,115,120]; let lx=(W-LW.reduce((a,b)=>a+b,0))/2; const lg=S.map((s,k)=>{ const g=`<rect x="${lx}" y="16" width="14" height="14" fill="${s.c}" ${s.s?`stroke="${s.s}"`:""} rx="2"/><text x="${lx+20}" y="27" font-size="12" fill="currentColor">${s.n}</text>`; lx+=LW[k]; return g; }).join("");
+    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Family-wise plan vs opening WIP and blanks"><defs><pattern id="bkHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#ffffff"/><rect width="3" height="6" fill="#3E9B4F"/></pattern></defs>${lg}${o}</svg>`;
+  }
+
+  /* ---- Excel ---- */
+  async function exportXl(){
+    if(typeof JSZip==="undefined"){ toast("Excel export needs the internet once. Reload and try again."); return; }
+    const plan=st.plans[st.month]; if(!plan){ toast("Nothing to export"); return; }
+    const R=calc(st.month, st.date||(st.month+"-01")), B=XL.book(), sh=B.sheet(st.date?fmtD(st.date):monthName(st.month));
+    const [yy,mm]=st.month.split("-"), mon=new Date(+yy,+mm-1,1).toLocaleString("en-GB",{month:"short"}), mLong=`${mon} - ${yy}`, mShort=`${mon}-${yy.slice(2)}`;
+    const INT='[>=10000000]##\\,##\\,##\\,##0;[>=100000]##\\,##\\,##0;#,##0';
+    const bd=["thin","000000"], BR={l:bd,r:bd,t:bd,b:bd};
+    const st_=(o)=>B.style(Object.assign({border:BR},o,{font:Object.assign({sz:10},o.font||{}),align:Object.assign({h:"center",v:"center"},o.align||{})}));
+    const S={ date:B.style({font:{b:1,sz:12}}),
+      ttl:st_({font:{b:1,sz:12},fill:"DDEBF7"}), h:st_({font:{b:1,sz:9},fill:"DDEBF7",align:{wrap:1}}),
+      c:st_({}), cb:st_({font:{b:1}}), int:st_({fmt:INT}), n0:st_({fmt:"0"}), d1:st_({fmt:"0.0"}), pc:st_({fmt:"0%"}),
+      tc:st_({font:{b:1,sz:11},fill:"FFD966"}), tint:st_({font:{b:1,sz:11},fill:"FFD966",fmt:INT}), tn0:st_({font:{b:1,sz:11},fill:"FFD966",fmt:"0"}),
+      td1:st_({font:{b:1,sz:11},fill:"FFD966",fmt:"0.0"}), tpc:st_({font:{b:1,sz:11},fill:"FFD966",fmt:"0%"}),
+      ct:st_({font:{b:1,sz:11},fill:"DDEBF7"}), tx:B.style({}), dec:B.style({fmt:"0.00"}) };
+    sh.cols([6,14,11,11,11,9,9,9,9,12,12,12,12]); sh.paper=9; sh.landscape=true; sh.fitW=1; sh.fitH=1;
+    sh.row([{v:st.date?"Date:- "+fmtD(st.date):"Month:- "+monthName(st.month),s:S.date}],{h:20}); sh.merge(sh.r-1,0,sh.r-1,4);
+    sh.row([],{h:6});
+    sh.row([{v:"Family-Wise Production Plan Vs Opening WIP + Blank Received",s:S.ttl},...Array(12).fill({v:"",s:S.ttl})],{h:30}); sh.merge(sh.r-1,0,sh.r-1,12);
+    const hd=["Sr. No.","FAMILY","PLAN  "+mLong,"OPENING WIP (Qty)","OPENING WIP (Value)","TD Blank (Qty)","TD Blank (Value)","MTD Blank (Qty)","MTD Blank (Value)","Total Available (WIP + MTD Qty)",`Blank Received ${mShort} % (MTD ÷ Plan)`,"Plan Coverage % (WIP + MTD) ÷ Plan","Blank Balance to Receive (Qty)"];
+    sh.row(hd.map(v=>({v,s:S.h})),{h:48});
+    const r0=sh.r+1, rL=r0+R.rows.length-1, rT=rL+1;
+    const pc=(f,val,tot)=>({v:val==null?"-":val,f,s:tot?S.tpc:S.pc});
+    R.rows.forEach((r,i)=>{ const n=r0+i;
+      sh.row([{v:i+1,s:S.cb},{v:FNAME[r.f].toUpperCase(),s:S.cb},{v:r.plan,s:S.int},{v:r.wip,s:S.int},{v:r.wipV,s:S.d1},{v:r.td,s:S.n0},{v:r.tdV,s:S.d1},{v:r.mtd,s:S.n0},{v:r.mtdV,s:S.d1},
+        {v:r.avail,f:`IF(C${n}>0,MIN(C${n},N(D${n})+H${n}),N(D${n})+H${n})`,s:S.n0},
+        pc(`IF(C${n}>0,MIN(1,H${n}/C${n}),"-")`,r.rec),pc(`IF(C${n}>0,MIN(1,J${n}/C${n}),"-")`,r.cov),
+        {v:r.bal,f:`MAX(0,C${n}-J${n})`,s:S.n0}],{h:24}); });
+    const t=R.tot, SUMc=c=>`SUM(${c}${r0}:${c}${rL})`;
+    sh.row([{v:"Grand Total",s:S.tc},{v:"",s:S.tc},...["C","D","E","F","G","H","I","J"].map((c,k)=>({v:[t.plan,t.wip,t.wipV,t.td,t.tdV,t.mtd,t.mtdV,t.avail][k],f:SUMc(c),s:[S.tint,S.tint,S.td1,S.tn0,S.td1,S.tn0,S.td1,S.tn0][k]})),
+      pc(`IF(C${rT}>0,MIN(1,H${rT}/C${rT}),"-")`,t.rec,1),pc(`IF(C${rT}>0,MIN(1,J${rT}/C${rT}),"-")`,t.cov,1),{v:t.bal,f:SUMc("M"),s:S.tn0}],{h:30});
+    sh.merge(sh.r-1,0,sh.r-1,1);
+    sh.row([],{h:8});
+    sh.row([{v:"OPENING WIP | OPENING WIP + MTD vs Plan vs Actual (MTD) - Qty in Lakh | Plan Coverage % shown above family",s:S.ct},...Array(12).fill({v:"",s:S.ct})],{h:22}); sh.merge(sh.r-1,0,sh.r-1,12);
+    const cd=B.sheet("Chart data"); cd.hidden=1; cd.cols([24,12,12,12,12]);
+    const qs="'"+sh.name.replace(/'/g,"''")+"'", fI=c=>`TEXT(${c},"[>=100000]##\\,##\\,##0;#,##0")`;
+    const lab=r=>{ const g=fmtN; return `${r.cov==null?"-":Math.round(r.cov*100)+"%"}\n${FNAME[r.f].toUpperCase()}\nOpening WIP ${g(r.wip)}\nWIP+MTD ${g(r.avail)}\nPlan ${g(r.plan)}\nAct ${g(r.mtd)}`; };
+    cd.row(["Family","Opening WIP (Lakh)","Opening WIP + MTD (Lakh)","Plan (Lakh)","Actual (Lakh)"].map(v=>({v,s:S.tx})));
+    R.rows.forEach((r,i)=>{ const n=r0+i;
+      cd.row([{v:lab(r),f:`IF(ISNUMBER(${qs}!L${n}),TEXT(${qs}!L${n},"0%"),"-")&CHAR(10)&${qs}!B${n}&CHAR(10)&"Opening WIP "&${fI(qs+"!D"+n)}&CHAR(10)&"WIP+MTD "&${fI(qs+"!J"+n)}&CHAR(10)&"Plan "&${fI(qs+"!C"+n)}&CHAR(10)&"Act "&${fI(qs+"!H"+n)}`,s:S.tx},
+        {v:r.wip/1e5,f:`${qs}!D${n}/100000`,s:S.dec},{v:r.avail/1e5,f:`${qs}!J${n}/100000`,s:S.dec},{v:r.plan/1e5,f:`${qs}!C${n}/100000`,s:S.dec},{v:r.mtd/1e5,f:`${qs}!H${n}/100000`,s:S.dec}]); });
+    const q="'Chart data'", n=R.rows.length, ref=c=>`${q}!$${c}$2:$${c}$${n+1}`;
+    const top=sh.r; for(let i=0;i<24;i++) sh.row([],{h:15});
+    sh.chart(XL.chart({cats:{ref:ref("A"),vals:R.rows.map(lab)},axFmt:"0.0",legendPos:"b",
+      groups:[{type:"bar",gap:70,series:[{name:"Opening WIP (Lakh)",ref:ref("B"),vals:R.rows.map(r=>r.wip/1e5),color:"ED7D31",patt:"wdUpDiag",bg:"FBE5D6",labels:1,labelFmt:"0.00"},{name:"Opening WIP + MTD (Lakh)",ref:ref("C"),vals:R.rows.map(r=>r.avail/1e5),color:"70AD47",patt:"wdUpDiag",bg:"E2F0D9",labels:1,labelFmt:"0.00"},{name:"Plan (Lakh)",ref:ref("D"),vals:R.rows.map(r=>r.plan/1e5),color:"4472C4",labels:1,labelFmt:"0.00"},{name:"Actual (Lakh)",ref:ref("E"),vals:R.rows.map(r=>r.mtd/1e5),color:"F4B183",labels:1,labelFmt:"0.00"}]}]}), top,0,top+24,13);
+    sh.printArea=`$A$1:$M$${sh.r}`;
+    save(`Family-Wise-Plan-vs-Actual-${st.date||st.month}.xlsx`, await B.blob()); toast("Excel downloaded");
+  }
+
+  $("bkImport").onclick=()=>doImport();
+  $("bkCancel").onclick=()=>{ st.pend={plan:null,days:[]}; renderPending(); };
+  $("bkMonth").onchange=()=>{ st.month=$("bkMonth").value; st.date=""; render(); };
+  $("bkDate").onchange=()=>{ st.date=$("bkDate").value; render(); };
+  $("bkXl").onclick=()=>exportXl().catch(e=>toast("Export failed: "+(e.message||e)));
+  return { parsePlan, parseDay, renderPending, render, calc, st, get pend(){ return st.pend; } };
+})();
+function renderBlank(){ if(canSee("blank")) BLK.render(); }
+
 /* ---------- Friday: built-in assistant. Answers from the app's own data; nothing leaves the app. ---------- */
 (function(){
   const MONS=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
