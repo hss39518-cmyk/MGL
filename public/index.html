@@ -790,9 +790,46 @@ html.light .bk-t tfoot td{background:#fde9b8}
 .bk-sum{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:13px}
 .bk-sum td,.bk-sum th{padding:6px 8px;border-bottom:1px solid var(--line2);text-align:right}
 .bk-sum td:first-child,.bk-sum th:first-child{text-align:left}
+/* Blank Report dashboard */
+.bk-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1.35fr);gap:16px;margin-bottom:16px;align-items:stretch}
+.bk-top .dhot{grid-area:auto}
+.bk-hero .num{font-size:72px}
+.bk-hero{display:flex;flex-direction:column}
+.bk-hero .num small{display:block;margin:6px 0 0;font-size:13px;font-family:inherit;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif}
+.bk-hero .bk-stack{margin-top:auto}
+.bk-hs{font-size:13px;opacity:.9;margin-top:10px}
+.bk-stack{display:flex;height:12px;border-radius:999px;background:rgba(255,255,255,.25);overflow:hidden;margin:18px 0 4px}
+.bk-stack i{display:block;height:100%;background:#fff}.bk-stack i.m{background:rgba(255,255,255,.62)}
+.bk-hero .rw span{display:inline-flex;align-items:center;gap:7px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+.bk-hero .dot.w{background:#fff}.bk-hero .dot.m{background:rgba(255,255,255,.62)}.bk-hero .dot.b{background:rgba(255,255,255,.25);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.bk-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bk-st{padding:18px;display:flex;flex-direction:column}
+.bk-ic{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.bk-ic.pl{background:#eff6ff;color:#2563eb}.bk-ic.wp{background:#fff7ed;color:#ea580c}.bk-ic.mt{background:#ecfdf5;color:#059669}.bk-ic.bl{background:#fef2f2;color:#dc2626}
+.bk-v{font-size:28px;font-weight:700;letter-spacing:-.6px;margin-top:4px;font-variant-numeric:tabular-nums}
+.bk-s{font-size:12px;color:var(--mut);margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.bk-chip{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:#ecfdf5;color:#047857}
+.bk-lg{display:flex;gap:14px;font-size:11.5px;color:var(--mut);margin:8px 0 10px;flex-wrap:wrap}
+.bk-lg span{display:inline-flex;align-items:center;gap:6px}
+.bk-lg .dot.w,.bk-bar .w{background:#f59e0b}.bk-lg .dot.m,.bk-bar .m{background:#10b981}.bk-lg .dot.e{background:repeating-linear-gradient(135deg,#e5e7eb 0 2px,#f8fafc 2px 4px);box-shadow:inset 0 0 0 1px #e2e8f0}
+.bk-fl{display:grid;gap:2px}
+.bk-fr{display:grid;grid-template-columns:118px 1fr 50px;gap:12px;align-items:center;padding:6px 6px;border-radius:12px;cursor:pointer}
+.bk-fr:hover{background:var(--soft)}
+html:not(.light) .bk-bar{background:repeating-linear-gradient(135deg,rgba(255,255,255,.1) 0 6px,rgba(255,255,255,.05) 6px 12px)}
+html:not(.light) .bk-lg .dot.e{background:rgba(255,255,255,.15);box-shadow:none}
+.bk-fr .nm{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-fr .nm small{display:block;font-weight:400;color:var(--mut);font-size:11px;font-variant-numeric:tabular-nums}
+.bk-bar{position:relative;height:10px;border-radius:999px;background:repeating-linear-gradient(135deg,#eceef2 0 6px,#f7f8fa 6px 12px);overflow:hidden}
+.bk-bar i{position:absolute;top:0;bottom:0;left:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.bk-bar i.w{border-radius:999px 0 0 999px}
+.bk-fr .ic{height:26px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.bk-fr .ic.ok{background:#ecfdf5;color:#047857}.bk-fr .ic.mid{background:#fff7ed;color:#c2410c}.bk-fr .ic.bad{background:#fef2f2;color:#b91c1c}.bk-fr .ic.na{background:var(--soft);color:var(--mut)}
+@media (max-width:1280px){.bk-top{grid-template-columns:1fr 1fr}.bk-fams{grid-column:1/-1}}
+@media (max-width:640px){.bk-top{grid-template-columns:1fr}.bk-hero .num{font-size:60px}.bk-v{font-size:22px}.bk-stats{gap:10px}.bk-st{padding:14px}.bk-fr{grid-template-columns:96px 1fr 46px;gap:8px}}
 #v-blank .twrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
 #v-blank .card{min-width:0}
-@media (max-width:640px){.bk-filt .grid{grid-template-columns:1fr 1fr}#bkKpis{grid-template-columns:1fr 1fr}#bkKpis .v{font-size:22px}}
+@media (max-width:640px){.bk-filt .grid{grid-template-columns:1fr 1fr}}
 body.no-blank .side nav.tabs a[data-v="blank"],body.no-blank nav.tabs a[data-v="blank"]{display:none!important}
 </style>
 </head>
@@ -930,7 +967,7 @@ body.no-blank .side nav.tabs a[data-v="blank"],body.no-blank nav.tabs a[data-v="
     <div class="card bk-filt"><div class="grid"><div><label>Month</label><select id="bkMonth"></select></div><div><label>Date</label><select id="bkDate"></select></div></div><p class="note" id="bkInfo"></p></div>
     <div class="card" id="bkEmpty" style="display:none"><p id="bkEmptyMsg" style="margin:0"></p></div>
     <div id="bkBody" style="display:none">
-      <div class="kpis" id="bkKpis"></div>
+      <div class="bk-top" id="bkKpis"></div>
       <div class="card"><h3>Family-Wise Production Plan vs Opening WIP + Blank Received <span class="pill" id="bkAsOf"></span></h3>
         <div class="twrap"><table class="bk-t"><thead><tr><th>Sr.</th><th>Family</th><th class="n">Plan</th><th class="n">Opening WIP (Qty)</th><th class="n">Opening WIP (₹ L)</th><th class="n">TD Blank (Qty)</th><th class="n">TD Blank (₹ L)</th><th class="n">MTD Blank (Qty)</th><th class="n">MTD Blank (₹ L)</th><th class="n">Total Available (WIP + MTD)</th><th class="n">Blank Received % (MTD ÷ Plan)</th><th class="n">Plan Coverage % (WIP + MTD) ÷ Plan</th><th class="n">Blank Balance to Receive</th></tr></thead><tbody id="bkRows"></tbody><tfoot id="bkFoot"></tfoot></table></div>
         <p class="note" id="bkNote"></p></div>
@@ -3463,14 +3500,32 @@ const BLK = (() => {
     $("bkInfo").innerHTML=`Plan Master: ${esc(plan.file||"")} · ${plan.parts.length} parts${dates.length?` · Vendor Blank Report: ${dates.length} day${dates.length>1?"s":""} uploaded`:" · no Vendor Blank Report days yet"}`;
     $("bkAsOf").textContent=st.date?"as on "+fmtD(st.date):"plan only";
     const t=R.tot;
-    $("bkKpis").innerHTML=[
-      ["Plan "+monthName(st.month), fmtN(t.plan), `${plan.parts.filter(x=>x.p>0).length} parts with plan`],
-      ["Opening WIP", fmtN(t.wip), "₹"+fmtL(t.wipV)+" L"],
-      ["MTD blank received", fmtN(t.mtd), `today ${fmtN(t.td)} · ₹${fmtL(t.mtdV)} L`],
-      ["Total available", fmtN(t.avail), "WIP + MTD"],
-      ["Plan coverage", t.cov==null?"–":Math.round(t.cov*100)+"%", `blank received ${t.rec==null?"–":Math.round(t.rec*100)+"%"}`],
-      ["Balance to receive", fmtN(t.bal), "blanks still needed"]
-    ].map(([k,v,s2])=>`<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s2}</div></div>`).join("");
+    const P=v=>t.plan>0?Math.round(v*100/t.plan):0, wPc=t.plan?Math.min(100,t.wip*100/t.plan):0, mPc=t.plan?Math.min(100-wPc,t.mtd*100/t.plan):0;
+    const ico=d=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+    const stat=(c,i,k,v,sub)=>`<div class="dcard bk-st"><span class="bk-ic ${c}">${ico(i)}</span><div class="dk">${k}</div><div class="bk-v">${v}</div><div class="bk-s">${sub}</div></div>`;
+    const cls=v=>v==null?"na":v>=1?"ok":v>=0.6?"mid":"bad";
+    const fams=R.rows.map((r,i)=>{ const w=r.plan?Math.min(100,r.wip*100/r.plan):0, m=r.plan?Math.min(100-w,r.mtd*100/r.plan):0;
+      return `<div class="bk-fr" data-i="${i}" role="button" tabindex="0"><div class="nm">${esc(FNAME[r.f])}<small>${fmtN(r.avail)} / ${fmtN(r.plan)}</small></div><div class="bk-bar"><i class="w" style="width:${w}%"></i><i class="m" style="left:${w}%;width:${m}%"></i></div><span class="ic ${cls(r.cov)}">${r.cov==null?"–":Math.round(r.cov*100)+"%"}</span></div>`; }).join("");
+    $("bkKpis").innerHTML=`
+      <div class="dcard dhot bk-hero"><div class="dk">Plan coverage · ${st.date?"as on "+fmtD(st.date):"plan only"}</div>
+        <div class="num">${t.cov==null?"–":Math.round(t.cov*100)}<small>% of plan covered</small></div>
+        <div class="bk-hs">${fmtN(t.avail)} of ${fmtN(t.plan)} blanks available</div>
+        <div class="bk-stack"><i style="width:${wPc}%"></i><i class="m" style="width:${mPc}%"></i></div>
+        <div class="row3">
+          <div class="rw"><div><span><b class="dot w"></b>Opening WIP</span><span>${fmtN(t.wip)} · ${P(t.wip)}%</span></div></div>
+          <div class="rw"><div><span><b class="dot m"></b>Blank received (MTD)</span><span>${fmtN(t.mtd)} · ${P(t.mtd)}%</span></div></div>
+          <div class="rw"><div><span><b class="dot b"></b>Still to receive</span><span>${fmtN(t.bal)} · ${P(t.bal)}%</span></div></div>
+        </div></div>
+      <div class="bk-stats">
+        ${stat("pl",'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',"Plan · "+new Date(st.month+"-01T00:00:00").toLocaleString("en-GB",{month:"short",year:"numeric"}),fmtN(t.plan),`${plan.parts.filter(x=>x.p>0).length} parts with plan`)}
+        ${stat("wp",'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',"Opening WIP",fmtN(t.wip),`₹${fmtL(t.wipV)} L`)}
+        ${stat("mt",'<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',"Blank received MTD",fmtN(t.mtd),`<span class="bk-chip">+${fmtN(t.td)} today</span> ₹${fmtL(t.mtdV)} L`)}
+        ${stat("bl",'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',"Balance to receive",fmtN(t.bal),`blank received ${t.rec==null?"–":Math.round(t.rec*100)+"%"} of plan`)}
+      </div>
+      <div class="dcard bk-fams"><span class="dmore">Tap a family →</span><div class="dt">Coverage by family</div>
+        <div class="bk-lg"><span><b class="dot w"></b>Opening WIP</span><span><b class="dot m"></b>MTD blanks</span><span><b class="dot e"></b>Balance</span></div>
+        <div class="bk-fl">${fams}</div></div>`;
+    document.querySelectorAll("#bkKpis .bk-fr").forEach(el=>{ el.onclick=el.onkeydown=e=>{ if(e.type==="keydown"&&e.key!=="Enter") return; st.fam=R.rows[+el.dataset.i].f; $("bkQ").value=""; renderComp(); $("bkComp").scrollIntoView({behavior:"smooth",block:"start"}); }; });
     const tr=(r,i)=>`<tr><td>${i==null?"":i+1}</td><td class="fam">${i==null?"Grand Total":FNAME[r.f]}</td><td class="n">${fmtN(r.plan)}</td><td class="n">${fmtN(r.wip)}</td><td class="n">${fmtL(r.wipV)}</td><td class="n">${fmtN(r.td)}</td><td class="n">${fmtL(r.tdV)}</td><td class="n">${fmtN(r.mtd)}</td><td class="n">${fmtL(r.mtdV)}</td><td class="n">${fmtN(r.avail)}</td><td class="n">${pcB(r.rec)}</td><td class="n">${pcB(r.cov)}</td><td class="n">${fmtN(r.bal)}</td></tr>`;
     $("bkRows").innerHTML=R.rows.map((r,i)=>tr(r,i)).join(""); $("bkFoot").innerHTML=tr(t,null);
     const notC=R.rawMtd-t.mtd, unk=Object.keys(R.unknown);
